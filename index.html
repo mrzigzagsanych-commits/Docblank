@@ -1,0 +1,337 @@
+import json
+import os
+import sqlite3
+import subprocess
+import uuid
+from datetime import datetime, timezone
+from pathlib import Path
+
+import requests
+from docxtpl import DocxTemplate
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from pydantic import BaseModel
+from requests.auth import HTTPBasicAuth
+
+BASE_DIR = Path(__file__).parent
+TEMPLATES_DIR = BASE_DIR / "templates"
+DRAFTS_DIR = BASE_DIR / "storage" / "drafts"
+DB_PATH = BASE_DIR / "orders.db"
+
+TEMPLATES_DIR.mkdir(parents=True, exist_ok=True)
+DRAFTS_DIR.mkdir(parents=True, exist_ok=True)
+
+YOOKASSA_SHOP_ID = os.getenv("YOOKASSA_SHOP_ID", "")
+YOOKASSA_SECRET_KEY = os.getenv("YOOKASSA_SECRET_KEY", "")
+
+app = FastAPI(title="Document Constructor")
+
+
+def get_db() -> sqlite3.Connection:
+    conn = sqlite3.connect(DB_PATH)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+
+def init_db() -> None:
+    with get_db() as conn:
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS document_orders (
+                id TEXT PRIMARY KEY,
+                doc_slug TEXT NOT NULL,
+                status TEXT NOT NULL,
+                amount_rub INTEGER NOT NULL,
+                answers_json TEXT NOT NULL,
+                file_path TEXT NOT NULL,
+                pdf_path TEXT,
+                yookassa_payment_id TEXT UNIQUE,
+                created_at TEXT NOT NULL,
+                paid_at TEXT
+            )
+            """
+        )
+        conn.commit()
+
+
+init_db()
+
+DOC_PRICES = {
+    "dogovor-arendy": 290,
+    "pretensia-tovar": 190,
+    "dogovor-uslug-sz": 390,
+    "raspiska-zadatok": 190,
+    "dogovor-kupli-prodazhi-avto": 390,
+}
+
+
+class PrepareOrderRequest(BaseModel):
+    doc_slug: str
+    answers: dict
+
+
+class CreatePaymentRequest(BaseModel):
+    return_url: str = "https://example.com/success"
+
+
+class YooKassaWebhookPayload(BaseModel):
+    event: str
+    object: dict
+
+
+def build_docx_draft(doc_slug: str, answers: dict, order_id: str) -> Path:
+    template_path = TEMPLATES_DIR / f"{doc_slug}.docx"
+    if not template_path.exists():
+        raise HTTPException(status_code=404, detail=f"Шаблон '{doc_slug}' не найден")
+
+    context = {
+        **answers,
+        "order_id": order_id,
+        "generated_date": datetime.now().strftime("%d.%m.%Y"),
+    }
+
+    output_path = DRAFTS_DIR / f"{order_id}.docx"
+    doc = DocxTemplate(template_path)
+    doc.render(context)
+    doc.save(output_path)
+    return output_path
+
+
+def convert_docx_to_pdf(docx_path: Path) -> Path | None:
+    pdf_path = docx_path.with_suffix(".pdf")
+    try:
+        subprocess.run(
+            [
+                "soffice",
+                "--headless",
+                "--convert-to",
+                "pdf",
+                "--outdir",
+                str(docx_path.parent),
+                str(docx_path),
+            ],
+            check=True,
+            timeout=30,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        return pdf_path if pdf_path.exists() else None
+    except Exception:
+        return None
+
+
+def verify_yookassa_payment(payment_id: str, expected_amount_rub: int) -> bool:
+    if not YOOKASSA_SHOP_ID or not YOOKASSA_SECRET_KEY:
+        return True
+
+    url = f"https://api.yookassa.ru/v3/payments/{payment_id}"
+    resp = requests.get(
+        url,
+        auth=HTTPBasicAuth(YOOKASSA_SHOP_ID, YOOKASSA_SECRET_KEY),
+        timeout=10,
+    )
+    if resp.status_code != 200:
+        return False
+
+    data = resp.json()
+    status = data.get("status")
+    paid_flag = data.get("paid") is True
+    amount_val = (data.get("amount") or {}).get("value")
+
+    try:
+        paid_rub = int(float(amount_val))
+    except (TypeError, ValueError):
+        return False
+
+    return status == "succeeded" and paid_flag and paid_rub == int(expected_amount_rub)
+
+
+@app.post("/api/orders/prepare")
+def prepare_order(payload: PrepareOrderRequest):
+    if payload.doc_slug not in DOC_PRICES:
+        raise HTTPException(status_code=400, detail="Неизвестный тип документа")
+
+    order_id = str(uuid.uuid4())
+    docx_path = build_docx_draft(payload.doc_slug, payload.answers, order_id)
+    pdf_path = convert_docx_to_pdf(docx_path)
+    amount_rub = DOC_PRICES[payload.doc_slug]
+    now_iso = datetime.now(timezone.utc).isoformat()
+
+    with get_db() as conn:
+        conn.execute(
+            """
+            INSERT INTO document_orders (
+                id, doc_slug, status, amount_rub, answers_json, file_path, pdf_path, created_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                order_id,
+                payload.doc_slug,
+                "pending_payment",
+                amount_rub,
+                json.dumps(payload.answers, ensure_ascii=False),
+                str(docx_path),
+                str(pdf_path) if pdf_path else None,
+                now_iso,
+            ),
+        )
+        conn.commit()
+
+    return {
+        "order_id": order_id,
+        "status": "pending_payment",
+        "amount_rub": amount_rub,
+        "pdf_ready": pdf_path is not None,
+    }
+
+
+@app.post("/api/orders/{order_id}/create-payment")
+def create_yookassa_payment(order_id: str, body: CreatePaymentRequest):
+    with get_db() as conn:
+        row = conn.execute(
+            "SELECT id, doc_slug, status, amount_rub FROM document_orders WHERE id = ?",
+            (order_id,),
+        ).fetchone()
+
+    if not row:
+        raise HTTPException(status_code=404, detail="Заказ не найден")
+
+    if row["status"] == "paid":
+        return {"already_paid": True, "order_id": order_id}
+
+    if not YOOKASSA_SHOP_ID or not YOOKASSA_SECRET_KEY:
+        raise HTTPException(status_code=500, detail="Не заданы YOOKASSA_SHOP_ID / YOOKASSA_SECRET_KEY")
+
+    payload = {
+        "amount": {
+            "value": f"{int(row['amount_rub'])}.00",
+            "currency": "RUB",
+        },
+        "capture": True,
+        "confirmation": {
+            "type": "redirect",
+            "return_url": body.return_url,
+        },
+        "description": f"Документ {row['doc_slug']} (заказ {order_id})",
+        "metadata": {
+            "order_id": order_id,
+            "doc_slug": row["doc_slug"],
+        },
+    }
+
+    resp = requests.post(
+        "https://api.yookassa.ru/v3/payments",
+        json=payload,
+        headers={"Idempotence-Key": order_id},
+        auth=HTTPBasicAuth(YOOKASSA_SHOP_ID, YOOKASSA_SECRET_KEY),
+        timeout=15,
+    )
+    if resp.status_code not in (200, 201):
+        raise HTTPException(status_code=502, detail="Ошибка создания платежа в ЮKassa")
+
+    payment_data = resp.json()
+    payment_id = payment_data.get("id")
+    confirmation_url = (payment_data.get("confirmation") or {}).get("confirmation_url")
+
+    with get_db() as conn:
+        conn.execute(
+            "UPDATE document_orders SET yookassa_payment_id = ? WHERE id = ?",
+            (payment_id, order_id),
+        )
+        conn.commit()
+
+    return {
+        "order_id": order_id,
+        "payment_id": payment_id,
+        "confirmation_url": confirmation_url,
+    }
+
+
+@app.get("/api/orders/{order_id}/status")
+def get_order_status(order_id: str):
+    with get_db() as conn:
+        row = conn.execute(
+            "SELECT id, doc_slug, status, amount_rub, paid_at FROM document_orders WHERE id = ?",
+            (order_id,),
+        ).fetchone()
+
+    if not row:
+        raise HTTPException(status_code=404, detail="Заказ не найден")
+
+    return dict(row)
+
+
+@app.post("/api/webhooks/yookassa")
+def yookassa_webhook(payload: YooKassaWebhookPayload):
+    if payload.event != "payment.succeeded":
+        return {"ok": True, "ignored_event": payload.event}
+
+    payment_obj = payload.object or {}
+    payment_id = payment_obj.get("id")
+    status = payment_obj.get("status")
+    metadata = payment_obj.get("metadata") or {}
+    order_id = metadata.get("order_id")
+
+    if status != "succeeded" or not order_id or not payment_id:
+        return {"ok": True}
+
+    with get_db() as conn:
+        row = conn.execute(
+            "SELECT id, status, amount_rub FROM document_orders WHERE id = ?",
+            (order_id,),
+        ).fetchone()
+
+        if not row:
+            return {"ok": True}
+
+        if row["status"] == "paid":
+            return {"ok": True, "already_paid": True}
+
+        if not verify_yookassa_payment(payment_id, row["amount_rub"]):
+            raise HTTPException(status_code=400, detail="Платёж не подтверждён")
+
+        paid_iso = datetime.now(timezone.utc).isoformat()
+        conn.execute(
+            """
+            UPDATE document_orders
+            SET status = 'paid', yookassa_payment_id = ?, paid_at = ?
+            WHERE id = ?
+            """,
+            (payment_id, paid_iso, order_id),
+        )
+        conn.commit()
+
+    return {"ok": True, "order_id": order_id, "status": "paid"}
+
+
+@app.get("/api/orders/{order_id}/download")
+def download_document(order_id: str, fmt: str = "docx"):
+    with get_db() as conn:
+        row = conn.execute(
+            "SELECT doc_slug, status, file_path, pdf_path FROM document_orders WHERE id = ?",
+            (order_id,),
+        ).fetchone()
+
+    if not row:
+        raise HTTPException(status_code=404, detail="Заказ не найден")
+
+    if row["status"] != "paid":
+        raise HTTPException(status_code=403, detail="Документ доступен только после оплаты")
+
+    if fmt == "pdf":
+        target_path = Path(row["pdf_path"]) if row["pdf_path"] else Path(row["file_path"]).with_suffix(".pdf")
+        media_type = "application/pdf"
+        ext = "pdf"
+    else:
+        target_path = Path(row["file_path"])
+        media_type = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        ext = "docx"
+
+    if not target_path.exists() or not os.path.isfile(target_path):
+        raise HTTPException(status_code=410, detail="Файл заказа не найден")
+
+    return FileResponse(
+        path=target_path,
+        media_type=media_type,
+        filename=f"{row['doc_slug']}.{ext}",
+    )
