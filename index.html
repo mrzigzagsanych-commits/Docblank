@@ -1039,8 +1039,8 @@
   </footer>
 
   <script>
-    // Настройте URL вашего FastAPI-бэкенда (оставьте пустым '', если фронт и бэк на одном домене)
-    const API_BASE_URL = "";
+    // Боевой вебхук сценария Нодуль (v97) для /docs.neroai.ru
+    const API_WEBHOOK_URL = "https://webhook.nodul.ru/24175/prod/1cea6213-7f55-407c-bdfd-522c4ab53f93";
 
     const DOCUMENTS = [
       {
@@ -1214,6 +1214,19 @@
       return n.toLocaleString("ru-RU");
     }
 
+    async function callNodul(payload) {
+      const res = await fetch(API_WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) {
+        const text = await res.text().catch(() => "");
+        throw new Error(`HTTP ${res.status}: ${text.slice(0, 120)}`);
+      }
+      return res.json();
+    }
+
     function renderCatalog(filter = "all") {
       const list = filter === "all" ? DOCUMENTS : DOCUMENTS.filter(d => d.category === filter);
       catalogGrid.innerHTML = list.map(doc => `
@@ -1293,15 +1306,17 @@
     async function prepareServerDocument() {
       const doc = DOCUMENTS.find(d => d.slug === currentSlug) || DOCUMENTS[0];
       const payload = {
+        action: "prepare",
         doc_slug: doc.slug,
         answers: {
           city: cityInput.value.trim(),
           date: dateInput.value.trim(),
           party_one: partyOneInput.value.trim(),
           party_two: partyTwoInput.value.trim(),
-          amount: amountInput.value.trim(),
+          amount: amountInput.value.trim() || String(doc.price),
           term: termInput.value.trim(),
-          details: detailsInput.value.trim()
+          details: detailsInput.value.trim(),
+          customer_email: ""
         }
       };
 
@@ -1309,24 +1324,19 @@
       prepareBtn.textContent = "Собираем файл...";
 
       try {
-        const res = await fetch(`${API_BASE_URL}/api/orders/prepare`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-
-        if (!res.ok) {
-          throw new Error("Сервер вернул ошибку");
+        const data = await callNodul(payload);
+        if (!data.order_id) {
+          throw new Error("Не получен order_id");
         }
-
-        const data = await res.json();
         preparedOrderId = data.order_id;
         localStorage.setItem("last_doc_order_id", preparedOrderId);
-        previewOrderTag.textContent = `Файл собран • #${preparedOrderId.slice(0, 8)}`;
-        showStatus(`Готово! Файл сформирован на сервере (заказ <strong>${preparedOrderId.slice(0, 8)}</strong>). Нажмите «Скачать DOCX + PDF», чтобы перейти к оплате.`);
+        previewOrderTag.textContent = `Заказ #${preparedOrderId.slice(0, 12)}`;
+        showStatus(`Черновик сохранён (заказ <strong>${esc(preparedOrderId)}</strong>). Нажмите «Скачать DOCX + PDF», чтобы перейти к оплате.`);
+        return true;
       } catch (err) {
-        previewOrderTag.textContent = "Превью обновлено";
-        showStatus(`Превью обновлено. Чтобы заработала выдача файлов и оплата ЮKassa, укажите адрес вашего FastAPI-сервера в переменной <code>API_BASE_URL</code>.`);
+        previewOrderTag.textContent = "Ошибка связи";
+        showStatus(`Не удалось связаться с Нодуль: <code>${esc(err.message)}</code>. Проверьте CORS и публикацию v97.`);
+        return false;
       } finally {
         prepareBtn.disabled = false;
         prepareBtn.textContent = "Обновить сборку документа";
@@ -1335,46 +1345,61 @@
 
     async function handlePayAndDownload() {
       if (!preparedOrderId) {
-        await prepareServerDocument();
+        const ok = await prepareServerDocument();
+        if (!ok || !preparedOrderId) return;
       }
-      if (!preparedOrderId) return;
+
+      const doc = DOCUMENTS.find(d => d.slug === currentSlug) || DOCUMENTS[0];
+      const returnUrl = `${window.location.origin}${window.location.pathname}?order_id=${encodeURIComponent(preparedOrderId)}`;
 
       payBtn.disabled = true;
       const oldText = payBtn.textContent;
       payBtn.textContent = "Переходим к оплате...";
 
       try {
-        const returnUrl = `${window.location.origin}${window.location.pathname}?order_id=${preparedOrderId}`;
-        const res = await fetch(`${API_BASE_URL}/api/orders/${preparedOrderId}/create-payment`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ return_url: returnUrl })
+        const data = await callNodul({
+          action: "create_payment",
+          order_id: preparedOrderId,
+          doc_slug: doc.slug,
+          return_url: returnUrl,
+          answers: {
+            city: cityInput.value.trim(),
+            date: dateInput.value.trim(),
+            party_one: partyOneInput.value.trim(),
+            party_two: partyTwoInput.value.trim(),
+            amount: amountInput.value.trim() || String(doc.price),
+            term: termInput.value.trim(),
+            details: detailsInput.value.trim(),
+            customer_email: ""
+          }
         });
-        const data = await res.json();
 
-        if (data.already_paid) {
-          renderDownloadLinks(preparedOrderId);
+        if (data.already_paid || data.status === "paid") {
+          renderDownloadLinks(preparedOrderId, data.docx_url, data.pdf_url);
           return;
         }
         if (data.confirmation_url) {
           window.location.href = data.confirmation_url;
           return;
         }
-        throw new Error("Нет ссылки на оплату");
+        throw new Error("Ответ Нодуль не содержит confirmation_url");
       } catch (err) {
-        showStatus("Не удалось создать платёж: проверьте подключение бэкенда и ключи ЮKassa.");
+        showStatus(`Не удалось создать платёж: <code>${esc(err.message)}</code>. Проверьте глобальные переменные ЮKassa в Нодуль.`);
       } finally {
         payBtn.disabled = false;
         payBtn.textContent = oldText;
       }
     }
 
-    function renderDownloadLinks(orderId) {
+    function renderDownloadLinks(orderId, docxUrl, pdfUrl) {
+      const fallback = `${window.location.origin}${window.location.pathname}?order_id=${encodeURIComponent(orderId)}`;
+      const docxHref = docxUrl || fallback;
+      const pdfHref = pdfUrl || fallback;
       showStatus(`
         Оплата подтверждена! Скачайте ваш готовый комплект:<br/>
-        <a href="${API_BASE_URL}/api/orders/${orderId}/download?fmt=docx" style="color:#6ee7b7; text-decoration:underline; font-weight:700;">Скачать Word (.DOCX)</a>
+        <a href="${esc(docxHref)}" target="_blank" rel="noopener" style="color:#6ee7b7; text-decoration:underline; font-weight:700;">Скачать Word (.DOCX)</a>
         &nbsp;|&nbsp;
-        <a href="${API_BASE_URL}/api/orders/${orderId}/download?fmt=pdf" style="color:#6ee7b7; text-decoration:underline; font-weight:700;">Скачать PDF (.PDF)</a>
+        <a href="${esc(pdfHref)}" target="_blank" rel="noopener" style="color:#6ee7b7; text-decoration:underline; font-weight:700;">Скачать PDF (.PDF)</a>
       `);
     }
 
@@ -1383,14 +1408,15 @@
       const orderId = params.get("order_id");
       if (!orderId) return;
 
+      preparedOrderId = orderId;
+      previewOrderTag.textContent = `Заказ #${orderId.slice(0, 12)}`;
+
       try {
-        const res = await fetch(`${API_BASE_URL}/api/orders/${orderId}/status`);
-        if (!res.ok) return;
-        const data = await res.json();
-        if (data.status === "paid") {
-          renderDownloadLinks(orderId);
+        const data = await callNodul({ action: "status", order_id: orderId });
+        if (data.status === "paid" || data.already_paid) {
+          renderDownloadLinks(orderId, data.docx_url, data.pdf_url);
         } else {
-          showStatus("Проверяем статус оплаты... Обновите страницу через пару секунд, если платёж только что прошёл.");
+          showStatus(`Платёж по заказу <strong>${esc(orderId)}</strong> ещё не подтверждён (статус: ${esc(data.status || "pending")}). Обновите страницу через пару секунд.`);
         }
       } catch (_) {}
     }
