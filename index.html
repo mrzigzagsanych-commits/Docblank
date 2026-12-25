@@ -602,6 +602,29 @@
       gap: 12px;
     }
 
+    .row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .extra-box {
+      margin: 14px 0 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(56, 189, 248, 0.06);
+      border: 1px solid rgba(125, 211, 252, 0.2);
+    }
+
+    .extra-box-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #7dd3fc;
+      margin-bottom: 12px;
+    }
+
     /* Live Document Sheet */
     .sheet-panel {
       background: #fcfcfd;
@@ -810,7 +833,8 @@
     @media (max-width: 640px) {
       .grid,
       .steps-grid,
-      .row-2 {
+      .row-2,
+      .row-3 {
         grid-template-columns: 1fr;
       }
       .builder-wrap {
@@ -893,7 +917,7 @@
           </div>
           <div class="paper-mini">
             <h4>Договор найма жилого помещения</h4>
-            <p><strong>г. Санкт-Петербург</strong> &nbsp;•&nbsp; 10.12.2026 г.</p>
+            <p><strong>г. Санкт-Петербург</strong> &nbsp;•&nbsp; 25.12.2026 г.</p>
             <p style="margin-top:8px;">
               Гражданин РФ <strong>Смирнов Алексей Викторович</strong>, именуемый в дальнейшем «Наймодатель», с одной стороны, и <strong>Ковалёва Марина Сергеевна</strong>, именуемая в дальнейшем «Наниматель», заключили настоящий договор...
             </p>
@@ -1008,6 +1032,57 @@
                 <div class="field">
                   <label for="termInput">Срок / период</label>
                   <input id="termInput" type="text" value="11 месяцев" placeholder="Например: 10 календарных дней" />
+                </div>
+              </div>
+
+              <!-- Дополнительные необязательные поля для полного договора найма -->
+              <div class="extra-box" id="rentExtraFields">
+                <div class="extra-box-title">Дополнительно для договора найма и Акта (необязательно)</div>
+                <div class="field">
+                  <label for="egnrInput">Выписка ЕГРН / документ о праве собственности</label>
+                  <input id="egnrInput" type="text" value="" placeholder="Оставьте пустым, чтобы заполнить от руки" />
+                </div>
+                <div class="row-3">
+                  <div class="field">
+                    <label for="areaInput">Площадь (кв. м)</label>
+                    <input id="areaInput" type="text" value="" placeholder="45" />
+                  </div>
+                  <div class="field">
+                    <label for="roomsInput">Комнат</label>
+                    <input id="roomsInput" type="text" value="" placeholder="2" />
+                  </div>
+                  <div class="field">
+                    <label for="floorInput">Этаж</label>
+                    <input id="floorInput" type="text" value="" placeholder="5" />
+                  </div>
+                </div>
+                <div class="row-2">
+                  <div class="field">
+                    <label for="payDayInput">День оплаты (число месяца)</label>
+                    <input id="payDayInput" type="number" min="1" max="31" value="5" placeholder="5" />
+                  </div>
+                  <div class="field">
+                    <label for="keysCountInput">Ключи (кол-во шт.)</label>
+                    <input id="keysCountInput" type="text" value="" placeholder="Например: 2 комплекта" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="residentsInput">Кто ещё будет проживать (ФИО, родство)</label>
+                  <input id="residentsInput" type="text" value="" placeholder="Если проживает только Наниматель — оставьте пустым" />
+                </div>
+                <div class="row-3">
+                  <div class="field">
+                    <label for="meterColdInput">Счётчик ХВС</label>
+                    <input id="meterColdInput" type="text" value="" placeholder="Показания" />
+                  </div>
+                  <div class="field">
+                    <label for="meterHotInput">Счётчик ГВС</label>
+                    <input id="meterHotInput" type="text" value="" placeholder="Показания" />
+                  </div>
+                  <div class="field">
+                    <label for="meterElecInput">Электроэнергия</label>
+                    <input id="meterElecInput" type="text" value="" placeholder="Показания" />
+                  </div>
                 </div>
               </div>
 
@@ -1143,8 +1218,8 @@
         title: "Договор найма (аренды) квартиры",
         docTitle: "ДОГОВОР НАЙМА ЖИЛОГО ПОМЕЩЕНИЯ",
         price: 99,
-        desc: "Защищает интересы собственника и арендатора: порядок оплаты, залог, условия расторжения.",
-        includes: ["Договор найма", "Акт приёма-передачи", "Опись имущества"],
+        desc: "Полный договор по гл. 35 ГК РФ: оплата, депозит, коммуналка, расторжение и Акт приёма-передачи.",
+        includes: ["Договор найма (8 разделов)", "Акт приёма-передачи", "Счётчики и ключи"],
         partyOneLabel: "ФИО Наймодателя (собственника)",
         partyOneDocLabel: "Паспорт Наймодателя (серия, номер, кем выдан)",
         partyOneAddrLabel: "Адрес регистрации Наймодателя",
@@ -1155,7 +1230,7 @@
         detailsLabel: "Адрес квартиры и условия по залогу / имуществу",
         sampleDetails: "г. Санкт-Петербург, ул. Просвещения, д. 42, кв. 118. Обеспечительный платёж равен месячной плате.",
         introTemplate: (d) =>
-          `Гражданин РФ <span class="hl">${esc(d.p1)}</span>, именуемый в дальнейшем «Наймодатель», с одной стороны, и гражданин РФ <span class="hl">${esc(d.p2)}</span>, именуемый в дальнейшем «Наниматель», заключили настоящий договор о нижеследующем: Наймодатель передаёт во временное владение и пользование жилое помещение по адресу: <span class="hl">${esc(d.details)}</span>, сроком на <span class="hl">${esc(d.term)}</span>, с ежемесячной платой <span class="hl">${formatRub(d.amount)} ₽</span>.`
+          `Гражданин РФ <span class="hl">${esc(d.p1)}</span>, именуемый в дальнейшем «Наймодатель», с одной стороны, и гражданин РФ <span class="hl">${esc(d.p2)}</span>, именуемый в дальнейшем «Наниматель», заключили настоящий договор о нижеследующем: Наймодатель передаёт во временное владение и пользование жилое помещение по адресу: <span class="hl">${esc(d.details)}</span>, сроком на <span class="hl">${esc(d.term)}</span>, с ежемесячной платой <span class="hl">${formatRub(d.amount)} ₽</span> (оплата не позднее ${esc(d.pay_day || "5")}-го числа месяца).`
       },
       {
         slug: "pretensia-tovar",
@@ -1331,6 +1406,18 @@
     const bankDetailsInput = document.getElementById("bankDetailsInput");
     const detailsInput = document.getElementById("detailsInput");
 
+    const rentExtraFields = document.getElementById("rentExtraFields");
+    const egnrInput = document.getElementById("egnrInput");
+    const areaInput = document.getElementById("areaInput");
+    const roomsInput = document.getElementById("roomsInput");
+    const floorInput = document.getElementById("floorInput");
+    const payDayInput = document.getElementById("payDayInput");
+    const residentsInput = document.getElementById("residentsInput");
+    const keysCountInput = document.getElementById("keysCountInput");
+    const meterColdInput = document.getElementById("meterColdInput");
+    const meterHotInput = document.getElementById("meterHotInput");
+    const meterElecInput = document.getElementById("meterElecInput");
+
     const builderHeading = document.getElementById("builderHeading");
     const builderSub = document.getElementById("builderSub");
     const partyOneLabel = document.getElementById("partyOneLabel");
@@ -1431,6 +1518,7 @@
       partyTwoAddrLabel.textContent = doc.partyTwoAddrLabel;
       detailsLabel.textContent = doc.detailsLabel;
       bankDetailsField.style.display = doc.needBank ? "block" : "none";
+      rentExtraFields.style.display = doc.slug === "dogovor-arendy" ? "block" : "none";
       detailsInput.value = doc.sampleDetails;
 
       payBtn.textContent = `Скачать DOCX + PDF за ${doc.price} ₽`;
@@ -1446,7 +1534,7 @@
 
     function collectAnswers() {
       const doc = DOCUMENTS.find(d => d.slug === currentSlug) || DOCUMENTS[0];
-      return {
+      const base = {
         city: cityInput.value.trim(),
         date: dateInput.value.trim(),
         party_one: partyOneInput.value.trim(),
@@ -1461,6 +1549,21 @@
         details: detailsInput.value.trim(),
         customer_email: ""
       };
+
+      if (doc.slug === "dogovor-arendy") {
+        base.egnr = egnrInput.value.trim();
+        base.area = areaInput.value.trim();
+        base.rooms = roomsInput.value.trim();
+        base.floor = floorInput.value.trim();
+        base.pay_day = payDayInput.value.trim() || "5";
+        base.residents = residentsInput.value.trim();
+        base.keys_count = keysCountInput.value.trim();
+        base.meter_cold = meterColdInput.value.trim();
+        base.meter_hot = meterHotInput.value.trim();
+        base.meter_elec = meterElecInput.value.trim();
+      }
+
+      return base;
     }
 
     function updatePreview() {
@@ -1473,6 +1576,7 @@
         p2: ans.party_two || "Не указано",
         amount: ans.amount || doc.price,
         term: ans.term || "не указан",
+        pay_day: ans.pay_day || "5",
         details: ans.details || doc.sampleDetails
       };
 
@@ -1487,6 +1591,15 @@
       }
       if (ans.party_two_doc || ans.party_two_address) {
         reqLines.push(`<div><strong>Сторона 2:</strong> ${esc(ans.party_two_doc)} ${ans.party_two_address ? "• " + esc(ans.party_two_address) : ""}</div>`);
+      }
+      if (doc.slug === "dogovor-arendy") {
+        const props = [];
+        if (ans.area) props.push(`${esc(ans.area)} кв. м`);
+        if (ans.rooms) props.push(`комнат: ${esc(ans.rooms)}`);
+        if (ans.floor) props.push(`этаж ${esc(ans.floor)}`);
+        if (props.length) reqLines.push(`<div><strong>Характеристики:</strong> ${props.join(", ")}</div>`);
+        if (ans.egnr) reqLines.push(`<div><strong>Право собственности:</strong> ${esc(ans.egnr)}</div>`);
+        if (ans.residents) reqLines.push(`<div><strong>Проживают также:</strong> ${esc(ans.residents)}</div>`);
       }
       if (doc.needBank && ans.bank_details) {
         reqLines.push(`<div><strong>Реквизиты возврата:</strong> ${esc(ans.bank_details)}</div>`);
@@ -1656,7 +1769,9 @@
     [
       cityInput, dateInput, partyOneInput, partyOneDocInput,
       partyOneAddrInput, partyTwoInput, partyTwoDocInput,
-      partyTwoAddrInput, amountInput, termInput, bankDetailsInput, detailsInput
+      partyTwoAddrInput, amountInput, termInput, bankDetailsInput, detailsInput,
+      egnrInput, areaInput, roomsInput, floorInput, payDayInput,
+      residentsInput, keysCountInput, meterColdInput, meterHotInput, meterElecInput
     ].forEach(el => el.addEventListener("input", updatePreview));
 
     prepareBtn.addEventListener("click", prepareServerDocument);
