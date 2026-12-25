@@ -25,15 +25,8 @@
       --shadow: 0 26px 70px rgba(2, 6, 23, 0.62);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -64,799 +57,169 @@
       mask-image: radial-gradient(ellipse 85% 65% at 50% 18%, #000 18%, transparent 82%);
     }
 
-    header, #downloadBanner, main, footer {
-      position: relative;
-      z-index: 1;
-    }
+    header, #downloadBanner, main, footer { position: relative; z-index: 1; }
+    h1, h2, h3, .logo { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; letter-spacing: -0.028em; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 
-    h1, h2, h3, .logo {
-      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-      letter-spacing: -0.028em;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* Header */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
+      position: sticky; top: 0; z-index: 40;
       backdrop-filter: blur(16px);
       background: rgba(6, 10, 20, 0.82);
       border-bottom: 1px solid var(--card-border);
     }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 72px;
-      gap: 16px;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      font-weight: 800;
-      font-size: 1.18rem;
-    }
-
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
+    .logo { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 1.18rem; }
     .logo-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
+      width: 36px; height: 36px; border-radius: 11px;
       background: linear-gradient(135deg, #38bdf8, #2563eb 65%, #4f46e5);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      color: #fff;
+      display: grid; place-items: center; font-weight: 800; color: #fff;
       box-shadow: 0 10px 24px rgba(37, 99, 235, 0.4);
     }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      color: var(--muted);
-      font-size: 0.93rem;
-      font-weight: 500;
-    }
-
-    .nav-links a:hover {
-      color: var(--text);
-    }
+    .nav-links { display: flex; align-items: center; gap: 28px; color: var(--muted); font-size: 0.93rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--text); }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      border: none;
-      border-radius: 13px;
-      padding: 13px 22px;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: none; border-radius: 13px; padding: 13px 22px;
+      font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 600; cursor: pointer;
       transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease, background 0.18s ease;
     }
+    .btn-primary { background: linear-gradient(135deg, #3b82f6, #2563eb 60%, #0284c7); color: #fff; box-shadow: 0 12px 28px rgba(37, 99, 235, 0.38); }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .btn-secondary { background: rgba(255, 255, 255, 0.05); color: var(--text); border: 1px solid rgba(148, 163, 184, 0.24); }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.10); border-color: rgba(125, 211, 252, 0.4); }
+    .btn-gold { background: linear-gradient(135deg, #fde047, #f59e0b 55%, #ea580c); color: #090e1a; font-weight: 700; box-shadow: 0 14px 32px rgba(245, 158, 11, 0.34); }
+    .btn-gold:hover { transform: translateY(-1px); filter: brightness(1.06); }
 
-    .btn-primary {
-      background: linear-gradient(135deg, #3b82f6, #2563eb 60%, #0284c7);
-      color: #fff;
-      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.38);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.08);
-    }
-
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text);
-      border: 1px solid rgba(148, 163, 184, 0.24);
-    }
-
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.10);
-      border-color: rgba(125, 211, 252, 0.4);
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, #fde047, #f59e0b 55%, #ea580c);
-      color: #090e1a;
-      font-weight: 700;
-      box-shadow: 0 14px 32px rgba(245, 158, 11, 0.34);
-    }
-
-    .btn-gold:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.06);
-    }
-
-    /* Top Download Banner */
-    #downloadBanner {
-      display: none;
-      scroll-margin-top: 90px;
-      margin-top: 20px;
-    }
-
+    #downloadBanner { display: none; scroll-margin-top: 90px; margin-top: 20px; }
     .download-card {
       background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(9, 15, 30, 0.96));
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      border-radius: 20px;
-      padding: 22px 24px;
+      border: 1px solid rgba(52, 211, 153, 0.45); border-radius: 20px; padding: 22px 24px;
       box-shadow: 0 20px 50px rgba(2, 6, 23, 0.55);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
     }
+    .download-title { font-size: 1.06rem; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .download-sub { font-size: 0.88rem; color: #a7f3d0; }
+    .download-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-    .download-title {
-      font-size: 1.06rem;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 4px;
-    }
-
-    .download-sub {
-      font-size: 0.88rem;
-      color: #a7f3d0;
-    }
-
-    .download-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    /* Hero */
-    .hero {
-      padding: 72px 0 58px;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 42px;
-      align-items: center;
-    }
-
+    .hero { padding: 72px 0 58px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 42px; align-items: center; }
     .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px;
       background: linear-gradient(90deg, rgba(56, 189, 248, 0.14), rgba(59, 130, 246, 0.16));
-      border: 1px solid rgba(125, 211, 252, 0.32);
-      color: #bae6fd;
-      font-size: 0.83rem;
-      font-weight: 600;
-      margin-bottom: 18px;
+      border: 1px solid rgba(125, 211, 252, 0.32); color: #bae6fd; font-size: 0.83rem; font-weight: 600; margin-bottom: 18px;
     }
+    h1 { font-size: clamp(2.15rem, 4.1vw, 3.4rem); line-height: 1.1; font-weight: 800; margin-bottom: 18px; }
+    h1 span { background: linear-gradient(95deg, #7dd3fc 0%, #60a5fa 45%, #fcd34d 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-sub { color: var(--muted); font-size: 1.05rem; line-height: 1.65; max-width: 580px; margin-bottom: 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 30px; }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding-top: 22px; border-top: 1px solid var(--card-border); }
+    .stat strong { display: block; font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; font-size: 1.28rem; font-weight: 800; color: #fff; }
+    .stat span { font-size: 0.83rem; color: var(--muted); }
 
-    h1 {
-      font-size: clamp(2.15rem, 4.1vw, 3.4rem);
-      line-height: 1.1;
-      font-weight: 800;
-      margin-bottom: 18px;
-    }
-
-    h1 span {
-      background: linear-gradient(95deg, #7dd3fc 0%, #60a5fa 45%, #fcd34d 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-sub {
-      color: var(--muted);
-      font-size: 1.05rem;
-      line-height: 1.65;
-      max-width: 580px;
-      margin-bottom: 28px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 30px;
-    }
-
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      padding-top: 22px;
-      border-top: 1px solid var(--card-border);
-    }
-
-    .stat strong {
-      display: block;
-      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-      font-size: 1.28rem;
-      font-weight: 800;
-      color: #fff;
-    }
-
-    .stat span {
-      font-size: 0.83rem;
-      color: var(--muted);
-    }
-
-    /* Hero Preview Card */
     .hero-mockup {
       background: linear-gradient(160deg, rgba(20, 32, 62, 0.88), rgba(11, 18, 36, 0.92));
-      border: 1px solid rgba(125, 211, 252, 0.22);
-      border-radius: 24px;
-      padding: 22px;
+      border: 1px solid rgba(125, 211, 252, 0.22); border-radius: 24px; padding: 22px;
       box-shadow: var(--shadow), 0 0 0 1px rgba(59, 130, 246, 0.12) inset;
-      position: relative;
-      overflow: hidden;
     }
-
-    .mockup-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-      font-size: 0.81rem;
-      color: var(--muted);
-    }
-
-    .dots {
-      display: flex;
-      gap: 6px;
-    }
-
-    .dots i {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: rgba(148, 163, 184, 0.38);
-      display: block;
-    }
-
-    .paper-mini {
-      background: #fbfcfd;
-      color: #0f172a;
-      border-radius: 15px;
-      padding: 20px;
-      font-family: 'Literata', Georgia, serif;
-      font-size: 0.86rem;
-      line-height: 1.56;
-      box-shadow: 0 14px 32px rgba(2, 6, 23, 0.34);
-    }
-
-    .paper-mini h4 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      text-align: center;
-      font-size: 0.9rem;
-      margin-bottom: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .paper-mini .blurred {
-      margin-top: 10px;
-      filter: blur(4px);
-      user-select: none;
-      opacity: 0.65;
-    }
-
+    .mockup-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; font-size: 0.81rem; color: var(--muted); }
+    .dots { display: flex; gap: 6px; }
+    .dots i { width: 9px; height: 9px; border-radius: 50%; background: rgba(148, 163, 184, 0.38); display: block; }
+    .paper-mini { background: #fbfcfd; color: #0f172a; border-radius: 15px; padding: 20px; font-family: 'Literata', Georgia, serif; font-size: 0.86rem; line-height: 1.56; }
+    .paper-mini h4 { font-family: 'Plus Jakarta Sans', sans-serif; text-align: center; font-size: 0.9rem; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .paper-mini .blurred { margin-top: 10px; filter: blur(4px); user-select: none; opacity: 0.65; }
     .mockup-badge {
-      margin-top: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(16, 185, 129, 0.13);
-      border: 1px solid rgba(52, 211, 153, 0.3);
-      color: #6ee7b7;
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-size: 0.83rem;
-      font-weight: 600;
+      margin-top: 14px; display: flex; align-items: center; justify-content: space-between;
+      background: rgba(16, 185, 129, 0.13); border: 1px solid rgba(52, 211, 153, 0.3);
+      color: #6ee7b7; padding: 10px 14px; border-radius: 12px; font-size: 0.83rem; font-weight: 600;
     }
 
-    /* Section */
-    section {
-      padding: 60px 0;
-    }
+    section { padding: 60px 0; }
+    .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+    .section-head h2 { font-size: clamp(1.65rem, 2.9vw, 2.3rem); font-weight: 800; }
+    .section-head p { color: var(--muted); max-width: 540px; font-size: 0.97rem; }
 
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 28px;
-    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+    .tab { padding: 9px 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--card-border); color: var(--muted); font-size: 0.87rem; font-weight: 600; cursor: pointer; }
+    .tab.active, .tab:hover { background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(59, 130, 246, 0.24)); border-color: rgba(125, 211, 252, 0.5); color: #fff; }
 
-    .section-head h2 {
-      font-size: clamp(1.65rem, 2.9vw, 2.3rem);
-      font-weight: 800;
-    }
-
-    .section-head p {
-      color: var(--muted);
-      max-width: 540px;
-      font-size: 0.97rem;
-    }
-
-    /* Filters */
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 26px;
-    }
-
-    .tab {
-      padding: 9px 16px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--card-border);
-      color: var(--muted);
-      font-size: 0.87rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .tab.active,
-    .tab:hover {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(59, 130, 246, 0.24));
-      border-color: rgba(125, 211, 252, 0.5);
-      color: #fff;
-    }
-
-    /* Catalog Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
     .doc-card {
       background: linear-gradient(180deg, rgba(20, 31, 58, 0.84), rgba(11, 18, 36, 0.86));
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius);
-      padding: 23px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      border: 1px solid var(--card-border); border-radius: var(--radius); padding: 23px;
+      display: flex; flex-direction: column; justify-content: space-between;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
+    .doc-card:hover { transform: translateY(-4px); border-color: rgba(125, 211, 252, 0.45); box-shadow: 0 20px 44px rgba(2, 6, 23, 0.48); }
+    .doc-tag { display: inline-block; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #7dd3fc; background: rgba(56, 189, 248, 0.13); border: 1px solid rgba(125, 211, 252, 0.22); padding: 4px 10px; border-radius: 8px; margin-bottom: 12px; }
+    .doc-card h3 { font-size: 1.1rem; font-weight: 700; line-height: 1.32; margin-bottom: 8px; }
+    .doc-card p { font-size: 0.89rem; color: var(--muted); margin-bottom: 16px; }
+    .doc-includes { list-style: none; margin-bottom: 20px; display: grid; gap: 6px; font-size: 0.84rem; color: #d6e2f0; }
+    .doc-includes li::before { content: "✓ "; color: #34d399; font-weight: 700; }
+    .doc-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; border-top: 1px solid var(--card-border); }
+    .price { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; font-size: 1.24rem; font-weight: 800; color: #fef08a; }
+    .price small { display: block; font-family: 'Inter', sans-serif; font-size: 0.75rem; font-weight: 500; color: var(--muted); }
 
-    .doc-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(125, 211, 252, 0.45);
-      box-shadow: 0 20px 44px rgba(2, 6, 23, 0.48);
-    }
+    .builder-wrap { background: linear-gradient(155deg, rgba(16, 27, 52, 0.94), rgba(9, 15, 30, 0.96)); border: 1px solid rgba(125, 211, 252, 0.2); border-radius: 26px; padding: 28px; box-shadow: var(--shadow); }
+    .builder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+    .form-panel h3 { font-size: 1.3rem; margin-bottom: 6px; }
+    .form-panel .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
+    .progress-bar { height: 6px; background: rgba(255, 255, 255, 0.08); border-radius: 999px; overflow: hidden; margin-bottom: 20px; }
+    .progress-fill { height: 100%; width: 50%; background: linear-gradient(90deg, #38bdf8, #3b82f6, #fbbf24); transition: width 0.25s ease; }
 
-    .doc-tag {
-      display: inline-block;
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #7dd3fc;
-      background: rgba(56, 189, 248, 0.13);
-      border: 1px solid rgba(125, 211, 252, 0.22);
-      padding: 4px 10px;
-      border-radius: 8px;
-      margin-bottom: 12px;
+    .field { margin-bottom: 15px; }
+    .field label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: #e2e8f0; }
+    .field input, .field select, .field textarea {
+      width: 100%; background: rgba(6, 10, 20, 0.88); border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 12px; padding: 12px 14px; color: #fff; font-family: 'Inter', sans-serif; font-size: 0.93rem; outline: none;
     }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16); }
+    .field textarea { min-height: 86px; resize: vertical; }
 
-    .doc-card h3 {
-      font-size: 1.1rem;
-      font-weight: 700;
-      line-height: 1.32;
-      margin-bottom: 8px;
-    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 
-    .doc-card p {
-      font-size: 0.89rem;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
+    .extra-box { margin: 14px 0 16px; padding: 14px 16px; border-radius: 14px; background: rgba(56, 189, 248, 0.06); border: 1px solid rgba(125, 211, 252, 0.2); }
+    .extra-box-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #7dd3fc; margin-bottom: 12px; }
 
-    .doc-includes {
-      list-style: none;
-      margin-bottom: 20px;
-      display: grid;
-      gap: 6px;
-      font-size: 0.84rem;
-      color: #d6e2f0;
-    }
+    .sheet-panel { background: #fcfcfd; color: #0f172a; border-radius: 18px; padding: 26px 28px; box-shadow: 0 22px 54px rgba(2, 6, 23, 0.48); position: relative; font-family: 'Literata', Georgia, serif; }
+    .sheet-meta { font-family: 'Inter', sans-serif; display: flex; align-items: center; justify-content: space-between; font-size: 0.77rem; font-weight: 600; color: #64748b; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid #e2e8f0; }
+    .sheet-title { font-family: 'Plus Jakarta Sans', sans-serif; text-align: center; font-weight: 700; font-size: 1.02rem; letter-spacing: 0.02em; text-transform: uppercase; margin-bottom: 12px; }
+    .sheet-line { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 14px; }
+    .sheet-body { font-size: 0.94rem; line-height: 1.62; display: grid; gap: 10px; }
+    .sheet-requisites { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #cbd5e1; font-family: 'Inter', sans-serif; font-size: 0.8rem; color: #334155; display: grid; gap: 4px; }
+    .hl { background: #fef08a; padding: 1px 5px; border-radius: 4px; font-weight: 600; }
 
-    .doc-includes li::before {
-      content: "✓ ";
-      color: #34d399;
-      font-weight: 700;
-    }
+    .paywall-zone { position: relative; margin-top: 10px; padding-top: 8px; }
+    .paywall-blur { filter: blur(4.5px); user-select: none; opacity: 0.6; display: grid; gap: 8px; }
+    .paywall-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: linear-gradient(180deg, rgba(252, 252, 253, 0.36), rgba(252, 252, 253, 0.97) 55%); padding: 18px; font-family: 'Inter', sans-serif; border-radius: 14px; }
+    .paywall-overlay h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.03rem; color: #0f172a; margin-bottom: 6px; }
+    .paywall-overlay p { font-size: 0.84rem; color: #475569; max-width: 340px; margin-bottom: 14px; }
 
-    .doc-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 14px;
-      border-top: 1px solid var(--card-border);
-    }
+    .status-box { margin-top: 12px; font-family: 'Inter', sans-serif; font-size: 0.84rem; padding: 10px 14px; border-radius: 10px; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.32); color: #bae6fd; display: none; }
+    .status-box.show { display: block; }
 
-    .price {
-      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-      font-size: 1.24rem;
-      font-weight: 800;
-      color: #fef08a;
-    }
+    .steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .step-card { background: linear-gradient(180deg, rgba(20, 31, 58, 0.82), rgba(11, 18, 36, 0.86)); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 24px; }
+    .step-num { width: 36px; height: 36px; border-radius: 11px; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(125, 211, 252, 0.25); color: #7dd3fc; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; display: grid; place-items: center; margin-bottom: 14px; }
 
-    .price small {
-      display: block;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 500;
-      color: var(--muted);
-    }
+    .faq-list { display: grid; gap: 12px; }
+    details { background: var(--card); border: 1px solid var(--card-border); border-radius: 15px; padding: 16px 20px; }
+    summary { font-weight: 600; cursor: pointer; list-style: none; }
+    details p { margin-top: 10px; color: var(--muted); font-size: 0.92rem; }
 
-    /* Interactive Constructor */
-    .builder-wrap {
-      background: linear-gradient(155deg, rgba(16, 27, 52, 0.94), rgba(9, 15, 30, 0.96));
-      border: 1px solid rgba(125, 211, 252, 0.2);
-      border-radius: 26px;
-      padding: 28px;
-      box-shadow: var(--shadow);
-    }
+    footer { border-top: 1px solid var(--card-border); background: rgba(4, 7, 15, 0.72); padding: 34px 0 46px; color: var(--muted); font-size: 0.84rem; }
+    .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; }
 
-    .builder-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 28px;
-      align-items: start;
-    }
-
-    .form-panel h3 {
-      font-size: 1.3rem;
-      margin-bottom: 6px;
-    }
-
-    .form-panel .sub {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 20px;
-    }
-
-    .progress-bar {
-      height: 6px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 20px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 50%;
-      background: linear-gradient(90deg, #38bdf8, #3b82f6, #fbbf24);
-      transition: width 0.25s ease;
-    }
-
-    .field {
-      margin-bottom: 15px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: #e2e8f0;
-    }
-
-    .field input,
-    .field select,
-    .field textarea {
-      width: 100%;
-      background: rgba(6, 10, 20, 0.88);
-      border: 1px solid rgba(148, 163, 184, 0.24);
-      border-radius: 12px;
-      padding: 12px 14px;
-      color: #fff;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.93rem;
-      outline: none;
-      transition: border-color 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
-      border-color: #38bdf8;
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
-    }
-
-    .field textarea {
-      min-height: 86px;
-      resize: vertical;
-    }
-
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .row-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    .extra-box {
-      margin: 14px 0 16px;
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: rgba(56, 189, 248, 0.06);
-      border: 1px solid rgba(125, 211, 252, 0.2);
-    }
-
-    .extra-box-title {
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #7dd3fc;
-      margin-bottom: 12px;
-    }
-
-    /* Live Document Sheet */
-    .sheet-panel {
-      background: #fcfcfd;
-      color: #0f172a;
-      border-radius: 18px;
-      padding: 26px 28px;
-      box-shadow: 0 22px 54px rgba(2, 6, 23, 0.48);
-      position: relative;
-      font-family: 'Literata', Georgia, serif;
-    }
-
-    .sheet-meta {
-      font-family: 'Inter', sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.77rem;
-      font-weight: 600;
-      color: #64748b;
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    .sheet-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      text-align: center;
-      font-weight: 700;
-      font-size: 1.02rem;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-
-    .sheet-line {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.9rem;
-      margin-bottom: 14px;
-    }
-
-    .sheet-body {
-      font-size: 0.94rem;
-      line-height: 1.62;
-      display: grid;
-      gap: 10px;
-    }
-
-    .sheet-requisites {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px dashed #cbd5e1;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.8rem;
-      color: #334155;
-      display: grid;
-      gap: 4px;
-    }
-
-    .hl {
-      background: #fef08a;
-      padding: 1px 5px;
-      border-radius: 4px;
-      font-weight: 600;
-    }
-
-    .paywall-zone {
-      position: relative;
-      margin-top: 10px;
-      padding-top: 8px;
-    }
-
-    .paywall-blur {
-      filter: blur(4.5px);
-      user-select: none;
-      opacity: 0.6;
-      display: grid;
-      gap: 8px;
-    }
-
-    .paywall-overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      background: linear-gradient(180deg, rgba(252, 252, 253, 0.36), rgba(252, 252, 253, 0.97) 55%);
-      padding: 18px;
-      font-family: 'Inter', sans-serif;
-      border-radius: 14px;
-    }
-
-    .paywall-overlay h4 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.03rem;
-      color: #0f172a;
-      margin-bottom: 6px;
-    }
-
-    .paywall-overlay p {
-      font-size: 0.84rem;
-      color: #475569;
-      max-width: 340px;
-      margin-bottom: 14px;
-    }
-
-    .status-box {
-      margin-top: 12px;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.84rem;
-      padding: 10px 14px;
-      border-radius: 10px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.32);
-      color: #bae6fd;
-      display: none;
-    }
-
-    .status-box.show {
-      display: block;
-    }
-
-    /* Steps & FAQ */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .step-card {
-      background: linear-gradient(180deg, rgba(20, 31, 58, 0.82), rgba(11, 18, 36, 0.86));
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius);
-      padding: 24px;
-    }
-
-    .step-num {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      background: rgba(56, 189, 248, 0.16);
-      border: 1px solid rgba(125, 211, 252, 0.25);
-      color: #7dd3fc;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-      margin-bottom: 14px;
-    }
-
-    .faq-list {
-      display: grid;
-      gap: 12px;
-    }
-
-    details {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 15px;
-      padding: 16px 20px;
-    }
-
-    summary {
-      font-weight: 600;
-      cursor: pointer;
-      list-style: none;
-    }
-
-    details p {
-      margin-top: 10px;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    footer {
-      border-top: 1px solid var(--card-border);
-      background: rgba(4, 7, 15, 0.72);
-      padding: 34px 0 46px;
-      color: var(--muted);
-      font-size: 0.84rem;
-    }
-
-    .footer-grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 18px;
-    }
-
-    @media (max-width: 960px) {
-      .hero-grid,
-      .builder-grid {
-        grid-template-columns: 1fr;
-      }
-      .grid,
-      .steps-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .nav-links {
-        display: none;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .grid,
-      .steps-grid,
-      .row-2,
-      .row-3 {
-        grid-template-columns: 1fr;
-      }
-      .builder-wrap {
-        padding: 18px;
-      }
-      .sheet-panel {
-        padding: 18px;
-      }
-      .download-actions .btn {
-        width: 100%;
-      }
-    }
+    @media (max-width: 960px) { .hero-grid, .builder-grid { grid-template-columns: 1fr; } .grid, .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nav-links { display: none; } }
+    @media (max-width: 640px) { .grid, .steps-grid, .row-2, .row-3 { grid-template-columns: 1fr; } .builder-wrap { padding: 18px; } .sheet-panel { padding: 18px; } .download-actions .btn { width: 100%; } }
   </style>
 </head>
 <body>
-
   <header>
     <div class="container nav">
-      <a href="#" class="logo">
-        <span class="logo-badge">Д</span>
-        <span>ДокМастер</span>
-      </a>
+      <a href="#" class="logo"><span class="logo-badge">Д</span><span>ДокМастер</span></a>
       <nav class="nav-links">
         <a href="#catalog">Каталог документов</a>
         <a href="#constructor">Собрать онлайн</a>
@@ -867,7 +230,6 @@
     </div>
   </header>
 
-  <!-- TOP DOWNLOAD BANNER -->
   <div id="downloadBanner">
     <div class="container">
       <div class="download-card">
@@ -881,213 +243,121 @@
   </div>
 
   <main>
-    <!-- HERO -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
           <div class="pill">Готовые DOCX и PDF сразу после заполнения</div>
           <h1>Юридически грамотный документ <span>за 3 минуты</span> без юриста</h1>
-          <p class="hero-sub">
-            Ответьте на несколько простых вопросов — система сама подставит реквизиты, сроки и защитные формулировки. Проверьте превью документа бесплатно и скачайте готовый комплект в Word и PDF.
-          </p>
+          <p class="hero-sub">Ответьте на несколько простых вопросов — система сама подставит реквизиты, сроки и защитные формулировки. Проверьте превью документа бесплатно и скачайте готовый комплект в Word и PDF.</p>
           <div class="hero-actions">
             <a href="#constructor" class="btn btn-primary">Заполнить документ сейчас</a>
             <a href="#catalog" class="btn btn-secondary">Выбрать из 8 шаблонов</a>
           </div>
           <div class="hero-stats">
-            <div class="stat">
-              <strong>3 минуты</strong>
-              <span>вместо поиска старых бланков</span>
-            </div>
-            <div class="stat">
-              <strong>DOCX + PDF</strong>
-              <span>форматы для правки и печати</span>
-            </div>
-            <div class="stat">
-              <strong>от 99 ₽</strong>
-              <span>разовый платёж без подписок</span>
-            </div>
+            <div class="stat"><strong>3 минуты</strong><span>вместо поиска старых бланков</span></div>
+            <div class="stat"><strong>DOCX + PDF</strong><span>форматы для правки и печати</span></div>
+            <div class="stat"><strong>от 99 ₽</strong><span>разовый платёж без подписок</span></div>
           </div>
         </div>
 
         <div class="hero-mockup" aria-hidden="true">
-          <div class="mockup-top">
-            <div class="dots"><i></i><i></i><i></i></div>
-            <span>Предпросмотр сборки • № 8492</span>
-          </div>
+          <div class="mockup-top"><div class="dots"><i></i><i></i><i></i></div><span>Предпросмотр сборки • № 8492</span></div>
           <div class="paper-mini">
             <h4>Договор найма жилого помещения</h4>
             <p><strong>г. Санкт-Петербург</strong> &nbsp;•&nbsp; 25.12.2026 г.</p>
-            <p style="margin-top:8px;">
-              Гражданин РФ <strong>Смирнов Алексей Викторович</strong>, именуемый в дальнейшем «Наймодатель», с одной стороны, и <strong>Ковалёва Марина Сергеевна</strong>, именуемая в дальнейшем «Наниматель», заключили настоящий договор...
-            </p>
+            <p style="margin-top:8px;">Гражданин РФ <strong>Смирнов Алексей Викторович</strong>, именуемый в дальнейшем «Наймодатель», с одной стороны, и <strong>Ковалёва Марина Сергеевна</strong>, именуемая в дальнейшем «Наниматель», заключили настоящий договор...</p>
             <div class="blurred">
               <p>2.1. Ежемесячная плата за наём составляет 45 000 (Сорок пять тысяч) рублей и вносится не позднее 5-го числа расчётного месяца.</p>
               <p>3.4. Обеспечительный платёж (залог) возвращается Нанимателю при подписании Акта приёма-передачи имущества...</p>
             </div>
           </div>
-          <div class="mockup-badge">
-            <span>Файл собран и готов к выдаче</span>
-            <span>DOCX • PDF</span>
-          </div>
+          <div class="mockup-badge"><span>Файл собран и готов к выдаче</span><span>DOCX • PDF</span></div>
         </div>
       </div>
     </section>
 
-    <!-- CATALOG -->
     <section id="catalog">
       <div class="container">
         <div class="section-head">
-          <div>
-            <h2>Каталог популярных документов</h2>
-            <p>Выберите нужный шаблон — откроется пошаговая анкета с живым превью вашего будущего файла.</p>
-          </div>
+          <div><h2>Каталог популярных документов</h2><p>Выберите нужный шаблон — откроется пошаговая анкета с живым превью вашего будущего файла.</p></div>
         </div>
-
         <div class="tabs" role="tablist">
           <button class="tab active" data-filter="all">Все документы (8)</button>
           <button class="tab" data-filter="claims">Возвраты и претензии</button>
           <button class="tab" data-filter="realty">Недвижимость и быт</button>
           <button class="tab" data-filter="business">Услуги, авто и деньги</button>
         </div>
-
         <div class="grid" id="catalogGrid"></div>
       </div>
     </section>
 
-    <!-- LIVE CONSTRUCTOR -->
     <section id="constructor">
       <div class="container">
         <div class="section-head">
-          <div>
-            <h2>Конструктор документа онлайн</h2>
-            <p>Заполните поля слева — текст справа обновляется мгновенно. Файл собирается на сервере заранее.</p>
-          </div>
+          <div><h2>Конструктор документа онлайн</h2><p>Заполните поля слева — текст справа обновляется мгновенно. Файл собирается на сервере заранее.</p></div>
         </div>
 
         <div class="builder-wrap">
           <div class="builder-grid">
-            <!-- Form -->
             <div class="form-panel">
               <h3 id="builderHeading">Договор найма (аренды) квартиры</h3>
               <p class="sub" id="builderSub">Комплект: договор найма + акт приёма-передачи + опись имущества</p>
+              <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
 
-              <div class="progress-bar">
-                <div class="progress-fill" id="progressFill"></div>
+              <div class="field"><label for="docSelect">Выберите документ</label><select id="docSelect"></select></div>
+
+              <div class="row-2">
+                <div class="field"><label for="cityInput">Город составления</label><input id="cityInput" type="text" value="Санкт-Петербург" /></div>
+                <div class="field"><label for="dateInput">Дата документа</label><input id="dateInput" type="text" value="" placeholder="ДД.ММ.ГГГГ" /></div>
               </div>
 
-              <div class="field">
-                <label for="docSelect">Выберите документ</label>
-                <select id="docSelect"></select>
+              <div class="field"><label for="partyOneInput" id="partyOneLabel">ФИО Наймодателя (собственника)</label><input id="partyOneInput" type="text" value="" placeholder="Фамилия Имя Отчество" /></div>
+
+              <div class="row-2">
+                <div class="field"><label for="partyOneDocInput" id="partyOneDocLabel">Паспорт / ИНН первой стороны</label><input id="partyOneDocInput" type="text" value="" placeholder="Серия, номер, кем выдан или ИНН" /></div>
+                <div class="field"><label for="partyOneAddrInput" id="partyOneAddrLabel">Адрес регистрации первой стороны</label><input id="partyOneAddrInput" type="text" value="" placeholder="Индекс, город, улица, дом, кв." /></div>
+              </div>
+
+              <div class="field"><label for="partyTwoInput" id="partyTwoLabel">ФИО Нанимателя (арендатора)</label><input id="partyTwoInput" type="text" value="" placeholder="ФИО или ООО / ИП" /></div>
+
+              <div class="row-2">
+                <div class="field"><label for="partyTwoDocInput" id="partyTwoDocLabel">Паспорт / ИНН второй стороны</label><input id="partyTwoDocInput" type="text" value="" placeholder="Серия, номер, кем выдан или ИНН" /></div>
+                <div class="field"><label for="partyTwoAddrInput" id="partyTwoAddrLabel">Адрес второй стороны</label><input id="partyTwoAddrInput" type="text" value="" placeholder="Адрес регистрации или юр. адрес" /></div>
               </div>
 
               <div class="row-2">
-                <div class="field">
-                  <label for="cityInput">Город составления</label>
-                  <input id="cityInput" type="text" value="Санкт-Петербург" placeholder="Например: Санкт-Петербург" />
-                </div>
-                <div class="field">
-                  <label for="dateInput">Дата документа</label>
-                  <input id="dateInput" type="text" value="" placeholder="ДД.ММ.ГГГГ" />
-                </div>
+                <div class="field"><label for="amountInput">Сумма (в рублях)</label><input id="amountInput" type="number" value="35000" min="1" /></div>
+                <div class="field"><label for="termInput">Срок / период</label><input id="termInput" type="text" value="11 месяцев" /></div>
               </div>
 
-              <div class="field">
-                <label for="partyOneInput" id="partyOneLabel">ФИО Наймодателя (собственника)</label>
-                <input id="partyOneInput" type="text" value="" placeholder="Фамилия Имя Отчество" />
-              </div>
-
-              <div class="row-2">
-                <div class="field">
-                  <label for="partyOneDocInput" id="partyOneDocLabel">Паспорт / ИНН первой стороны</label>
-                  <input id="partyOneDocInput" type="text" value="" placeholder="Серия, номер, кем выдан или ИНН" />
-                </div>
-                <div class="field">
-                  <label for="partyOneAddrInput" id="partyOneAddrLabel">Адрес регистрации первой стороны</label>
-                  <input id="partyOneAddrInput" type="text" value="" placeholder="Индекс, город, улица, дом, кв." />
-                </div>
-              </div>
-
-              <div class="field">
-                <label for="partyTwoInput" id="partyTwoLabel">ФИО Нанимателя (арендатора)</label>
-                <input id="partyTwoInput" type="text" value="" placeholder="ФИО или ООО / ИП" />
-              </div>
-
-              <div class="row-2">
-                <div class="field">
-                  <label for="partyTwoDocInput" id="partyTwoDocLabel">Паспорт / ИНН второй стороны</label>
-                  <input id="partyTwoDocInput" type="text" value="" placeholder="Серия, номер, кем выдан или ИНН" />
-                </div>
-                <div class="field">
-                  <label for="partyTwoAddrInput" id="partyTwoAddrLabel">Адрес второй стороны</label>
-                  <input id="partyTwoAddrInput" type="text" value="" placeholder="Адрес регистрации или юр. адрес" />
-                </div>
-              </div>
-
-              <div class="row-2">
-                <div class="field">
-                  <label for="amountInput">Сумма (в рублях)</label>
-                  <input id="amountInput" type="number" value="35000" min="1" />
-                </div>
-                <div class="field">
-                  <label for="termInput">Срок / период</label>
-                  <input id="termInput" type="text" value="11 месяцев" placeholder="Например: 10 календарных дней" />
-                </div>
-              </div>
-
-              <!-- Дополнительные необязательные поля для полного договора найма -->
               <div class="extra-box" id="rentExtraFields">
                 <div class="extra-box-title">Дополнительно для договора найма и Акта (необязательно)</div>
-                <div class="field">
-                  <label for="egnrInput">Выписка ЕГРН / документ о праве собственности</label>
-                  <input id="egnrInput" type="text" value="" placeholder="Оставьте пустым, чтобы заполнить от руки" />
-                </div>
+                <div class="field"><label for="egnrInput">Выписка ЕГРН / документ о праве собственности</label><input id="egnrInput" type="text" value="" placeholder="Оставьте пустым, чтобы заполнить от руки" /></div>
                 <div class="row-3">
-                  <div class="field">
-                    <label for="areaInput">Площадь (кв. м)</label>
-                    <input id="areaInput" type="text" value="" placeholder="45" />
-                  </div>
-                  <div class="field">
-                    <label for="roomsInput">Комнат</label>
-                    <input id="roomsInput" type="text" value="" placeholder="2" />
-                  </div>
-                  <div class="field">
-                    <label for="floorInput">Этаж</label>
-                    <input id="floorInput" type="text" value="" placeholder="5" />
-                  </div>
+                  <div class="field"><label for="areaInput">Площадь (кв. м)</label><input id="areaInput" type="text" value="" placeholder="45" /></div>
+                  <div class="field"><label for="roomsInput">Комнат</label><input id="roomsInput" type="text" value="" placeholder="2" /></div>
+                  <div class="field"><label for="floorInput">Этаж</label><input id="floorInput" type="text" value="" placeholder="5" /></div>
                 </div>
                 <div class="row-2">
-                  <div class="field">
-                    <label for="payDayInput">День оплаты (число месяца)</label>
-                    <input id="payDayInput" type="number" min="1" max="31" value="5" placeholder="5" />
-                  </div>
-                  <div class="field">
-                    <label for="keysCountInput">Ключи (кол-во шт.)</label>
-                    <input id="keysCountInput" type="text" value="" placeholder="Например: 2 комплекта" />
-                  </div>
+                  <div class="field"><label for="payDayInput">День оплаты (число месяца)</label><input id="payDayInput" type="number" min="1" max="31" value="5" /></div>
+                  <div class="field"><label for="keysCountInput">Ключи (кол-во шт.)</label><input id="keysCountInput" type="text" value="" placeholder="Например: 2 комплекта" /></div>
                 </div>
-                <div class="field">
-                  <label for="residentsInput">Кто ещё будет проживать (ФИО, родство)</label>
-                  <input id="residentsInput" type="text" value="" placeholder="Если проживает только Наниматель — оставьте пустым" />
-                </div>
-                <div class="field">
-                  <label for="conditionInput">Состояние помещения при передаче (для Акта)</label>
-                  <input id="conditionInput" type="text" value="" placeholder="Например: пригодно для проживания, замечаний нет" />
-                </div>
+                <div class="field"><label for="residentsInput">Кто ещё будет проживать (ФИО, родство)</label><input id="residentsInput" type="text" value="" placeholder="Если проживает только Наниматель — оставьте пустым" /></div>
+                <div class="field"><label for="conditionInput">Состояние помещения при передаче (для Акта)</label><input id="conditionInput" type="text" value="" placeholder="Например: пригодно для проживания, замечаний нет" /></div>
                 <div class="row-3">
-                  <div class="field">
-                    <label for="meterColdInput">Счётчик ХВС</label>
-                    <input id="meterColdInput" type="text" value="" placeholder="Показания" />
-                  </div>
-                  <div class="field">
-                    <label for="meterHotInput">Счётчик ГВС</label>
-                    <input id="meterHotInput" type="text" value="" placeholder="Показания" />
-                  </div>
-                  <div class="field">
-                    <label for="meterElecInput">Электроэнергия</label>
-                    <input id="meterElecInput" type="text" value="" placeholder="Показания" />
-                  </div>
+                  <div class="field"><label for="meterColdInput">Счётчик ХВС</label><input id="meterColdInput" type="text" value="" placeholder="Показания" /></div>
+                  <div class="field"><label for="meterHotInput">Счётчик ГВС</label><input id="meterHotInput" type="text" value="" placeholder="Показания" /></div>
+                  <div class="field"><label for="meterElecInput">Электроэнергия</label><input id="meterElecInput" type="text" value="" placeholder="Показания" /></div>
                 </div>
+              </div>
+
+              <div class="extra-box" id="claimExtraFields" style="display:none;">
+                <div class="extra-box-title">Детали покупки для претензии (необязательно)</div>
+                <div class="row-2">
+                  <div class="field"><label for="purchaseDateInput">Дата покупки</label><input id="purchaseDateInput" type="text" value="" placeholder="ДД.ММ.ГГГГ" /></div>
+                  <div class="field"><label for="orderNumberInput">Номер заказа / чека</label><input id="orderNumberInput" type="text" value="" placeholder="Например: № 123456" /></div>
+                </div>
+                <div class="field"><label for="defectDescInput">Описание недостатка</label><textarea id="defectDescInput" placeholder="Что именно сломалось или не соответствует качеству"></textarea></div>
               </div>
 
               <div class="field" id="bankDetailsField" style="display:none;">
@@ -1103,33 +373,21 @@
               <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:18px;">
                 <button type="button" class="btn btn-primary" id="prepareBtn">Собрать полный документ</button>
               </div>
-
               <div class="status-box" id="statusBox"></div>
             </div>
 
-            <!-- Preview -->
             <div class="sheet-panel">
-              <div class="sheet-meta">
-                <span>ПРЕВЬЮ ДОКУМЕНТА</span>
-                <span id="previewOrderTag">Готов к сборке</span>
-              </div>
-
+              <div class="sheet-meta"><span>ПРЕВЬЮ ДОКУМЕНТА</span><span id="previewOrderTag">Готов к сборке</span></div>
               <div class="sheet-title" id="previewTitle">ДОГОВОР НАЙМА ЖИЛОГО ПОМЕЩЕНИЯ</div>
-              <div class="sheet-line">
-                <span>г. <strong id="pvCity">Санкт-Петербург</strong></span>
-                <span>«<strong id="pvDate"></strong>»</span>
-              </div>
-
+              <div class="sheet-line"><span>г. <strong id="pvCity">Санкт-Петербург</strong></span><span>«<strong id="pvDate"></strong>»</span></div>
               <div class="sheet-body" id="previewVisibleBody"></div>
               <div class="sheet-requisites" id="previewRequisites"></div>
-
               <div class="paywall-zone">
                 <div class="paywall-blur" id="previewBlurredBody">
                   <p>2.1. Оплата по настоящему документу производится в размере указанной суммы в порядке и сроки, согласованные Сторонами без удержания скрытых комиссий.</p>
                   <p>3.1. В случае нарушения сроков исполнения обязательств виновная Сторона уплачивает неустойку в соответствии с действующим законодательством РФ.</p>
-                  <p>4.1. Настоящий документ составлен в двух экземплярах, имеющих одинаковую юридическую силу, по одному для каждой из Сторон. Приложение: Акт приёма-передачи.</p>
+                  <p>4.1. Настоящий документ составлен в двух экземплярах, имеющих одинаковую юридическую силу, по одному для каждой из Сторон.</p>
                 </div>
-
                 <div class="paywall-overlay">
                   <h4>Полный текст собран и проверен</h4>
                   <p>Откройте полную версию без размытия и скачайте готовые файлы <strong>DOCX (Word)</strong> и <strong>PDF</strong> в один клик.</p>
@@ -1142,56 +400,24 @@
       </div>
     </section>
 
-    <!-- HOW IT WORKS -->
     <section id="how">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Как устроена сборка</h2>
-            <p>Без регистрации и сложных юридических терминов.</p>
-          </div>
-        </div>
+        <div class="section-head"><div><h2>Как устроена сборка</h2><p>Без регистрации и сложных юридических терминов.</p></div></div>
         <div class="steps-grid">
-          <div class="step-card">
-            <div class="step-num">1</div>
-            <h3>Заполняете короткую форму</h3>
-            <p style="color:var(--muted); margin-top:8px;">Вводите только факты: стороны, реквизиты, сумму, сроки и суть договорённости или претензии.</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num">2</div>
-            <h3>Проверяете живое превью</h3>
-            <p style="color:var(--muted); margin-top:8px;">Сразу видите шапку, реквизиты и ключевые формулировки с вашими данными ещё до оплаты.</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num">3</div>
-            <h3>Скачиваете DOCX и PDF</h3>
-            <p style="color:var(--muted); margin-top:8px;">После оплаты блок скачивания открывается вверху экрана: можно сразу распечатать или поправить под себя.</p>
-          </div>
+          <div class="step-card"><div class="step-num">1</div><h3>Заполняете короткую форму</h3><p style="color:var(--muted); margin-top:8px;">Вводите только факты: стороны, реквизиты, сумму, сроки и суть договорённости или претензии.</p></div>
+          <div class="step-card"><div class="step-num">2</div><h3>Проверяете живое превью</h3><p style="color:var(--muted); margin-top:8px;">Сразу видите шапку, реквизиты и ключевые формулировки с вашими данными ещё до оплаты.</p></div>
+          <div class="step-card"><div class="step-num">3</div><h3>Скачиваете DOCX и PDF</h3><p style="color:var(--muted); margin-top:8px;">После оплаты блок скачивания открывается вверху экрана: можно сразу распечатать или поправить под себя.</p></div>
         </div>
       </div>
     </section>
 
-    <!-- FAQ -->
     <section id="faq">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Частые вопросы</h2>
-          </div>
-        </div>
+        <div class="section-head"><div><h2>Частые вопросы</h2></div></div>
         <div class="faq-list">
-          <details>
-            <summary>В каком формате я получу готовый документ?</summary>
-            <p>Вы получаете сразу два файла: редактируемый <strong>DOCX</strong> (открывается в Microsoft Word, Яндекс Документах и Google Docs) и готовый к печати <strong>PDF</strong> с зафиксированным форматированием.</p>
-          </details>
-          <details>
-            <summary>Можно ли внести правки после скачивания?</summary>
-            <p>Да, файл в формате DOCX полностью открыт для редактирования — вы сможете добавить реквизиты, поменять формулировку или распечатать нужное число экземпляров.</p>
-          </details>
-          <details>
-            <summary>Нужно ли оформлять подписку?</summary>
-            <p>Нет. Вы оплачиваете только конкретный собранный комплект документов один раз — никаких автосписаний и скрытых тарифов.</p>
-          </details>
+          <details><summary>В каком формате я получу готовый документ?</summary><p>Вы получаете сразу два файла: редактируемый <strong>DOCX</strong> и готовый к печати <strong>PDF</strong>.</p></details>
+          <details><summary>Можно ли внести правки после скачивания?</summary><p>Да, файл DOCX полностью открыт для редактирования.</p></details>
+          <details><summary>Нужно ли оформлять подписку?</summary><p>Нет, оплата разовая за выбранный комплект.</p></details>
         </div>
       </div>
     </section>
@@ -1204,184 +430,101 @@
         Сервис формирует проект документа на основе введённых пользователем данных и не является индивидуальной юридической консультацией.<br />
         <span style="display:inline-block; margin-top:8px;">Налогоплательщик НПД • ИНН 600500789630</span>
       </div>
-      <div>
-        Форматы выдачи: DOCX, PDF • Оплата банковской картой и СБП
-      </div>
+      <div>Форматы выдачи: DOCX, PDF • Оплата банковской картой и СБП</div>
     </div>
   </footer>
 
   <script>
-    // Боевой вебхук сценария Нодуль для /docs.neroai.ru
     const API_WEBHOOK_URL = "https://webhook.nodul.ru/24175/prod/1cea6213-7f55-407c-bdfd-522c4ab53f93";
 
     const DOCUMENTS = [
       {
-        slug: "dogovor-arendy",
-        category: "realty",
-        tag: "Недвижимость",
-        title: "Договор найма (аренды) квартиры",
-        docTitle: "ДОГОВОР НАЙМА ЖИЛОГО ПОМЕЩЕНИЯ",
-        price: 99,
+        slug: "dogovor-arendy", category: "realty", tag: "Недвижимость", title: "Договор найма (аренды) квартиры",
+        docTitle: "ДОГОВОР НАЙМА ЖИЛОГО ПОМЕЩЕНИЯ", price: 99,
         desc: "Полный договор по гл. 35 ГК РФ: оплата, депозит, коммуналка, расторжение и Акт приёма-передачи.",
         includes: ["Договор найма (8 разделов)", "Акт приёма-передачи", "Счётчики и ключи"],
-        partyOneLabel: "ФИО Наймодателя (собственника)",
-        partyOneDocLabel: "Паспорт Наймодателя (серия, номер, кем выдан)",
-        partyOneAddrLabel: "Адрес регистрации Наймодателя",
-        partyTwoLabel: "ФИО Нанимателя (арендатора)",
-        partyTwoDocLabel: "Паспорт Нанимателя (серия, номер, кем выдан)",
-        partyTwoAddrLabel: "Адрес регистрации Нанимателя",
-        needBank: false,
-        detailsLabel: "Адрес квартиры и условия по залогу / имуществу",
+        partyOneLabel: "ФИО Наймодателя (собственника)", partyOneDocLabel: "Паспорт Наймодателя (серия, номер, кем выдан)", partyOneAddrLabel: "Адрес регистрации Наймодателя",
+        partyTwoLabel: "ФИО Нанимателя (арендатора)", partyTwoDocLabel: "Паспорт Нанимателя (серия, номер, кем выдан)", partyTwoAddrLabel: "Адрес регистрации Нанимателя",
+        needBank: false, detailsLabel: "Адрес квартиры и условия по залогу / имуществу",
         sampleDetails: "г. Санкт-Петербург, ул. Просвещения, д. 42, кв. 118. Обеспечительный платёж равен месячной плате.",
-        introTemplate: (d) =>
-          `Гражданин РФ <span class="hl">${esc(d.p1)}</span>, именуемый в дальнейшем «Наймодатель», с одной стороны, и гражданин РФ <span class="hl">${esc(d.p2)}</span>, именуемый в дальнейшем «Наниматель», заключили настоящий договор о нижеследующем: Наймодатель передаёт во временное владение и пользование жилое помещение по адресу: <span class="hl">${esc(d.details)}</span>, сроком на <span class="hl">${esc(d.term)}</span>, с ежемесячной платой <span class="hl">${formatRub(d.amount)} ₽</span> (оплата не позднее ${esc(d.pay_day || "5")}-го числа месяца).`
+        introTemplate: (d) => `Гражданин РФ <span class="hl">${esc(d.p1)}</span>, «Наймодатель», и гражданин РФ <span class="hl">${esc(d.p2)}</span>, «Наниматель», заключили договор найма помещения по адресу: <span class="hl">${esc(d.details)}</span>, сроком <span class="hl">${esc(d.term)}</span>, плата <span class="hl">${formatRub(d.amount)} ₽</span>.`
       },
       {
-        slug: "pretensia-tovar",
-        category: "claims",
-        tag: "Возврат денег",
-        title: "Претензия на возврат денег за некачественный товар",
-        docTitle: "ДОСУДЕБНАЯ ПРЕТЕНЗИЯ О ВОЗВРАТЕ ДЕНЕЖНЫХ СРЕДСТВ",
-        price: 99,
-        desc: "Официальное требование продавцу или маркетплейсу со ссылками на Закон о защите прав потребителей.",
-        includes: ["Текст досудебной претензии", "Расчёт срока ответа (10 дней)", "Памятка по вручению"],
-        partyOneLabel: "ФИО покупателя",
-        partyOneDocLabel: "Паспорт / телефон / e-mail покупателя",
-        partyOneAddrLabel: "Адрес покупателя для ответа",
-        partyTwoLabel: "Название магазина / продавца (ООО или ИП)",
-        partyTwoDocLabel: "ИНН / ОГРН продавца (если известен)",
-        partyTwoAddrLabel: "Юридический адрес продавца",
-        needBank: true,
-        detailsLabel: "Какой товар куплен и какой недостаток обнаружен",
+        slug: "pretensia-tovar", category: "claims", tag: "Возврат денег", title: "Претензия на возврат денег за некачественный товар",
+        docTitle: "ДОСУДЕБНАЯ ПРЕТЕНЗИЯ О ВОЗВРАТЕ ДЕНЕЖНЫХ СРЕДСТВ", price: 99,
+        desc: "Официальное требование продавцу или маркетплейсу по ст. 18 и 22 Закона о защите прав потребителей.",
+        includes: ["Претензия по ст. 18, 22 ЗоЗПП", "Неустойка 1% и штраф 50%", "Блок реквизитов для возврата"],
+        partyOneLabel: "ФИО покупателя", partyOneDocLabel: "Паспорт / телефон / e-mail покупателя", partyOneAddrLabel: "Адрес покупателя для ответа",
+        partyTwoLabel: "Название магазина / продавца (ООО или ИП)", partyTwoDocLabel: "ИНН / ОГРН продавца (если известен)", partyTwoAddrLabel: "Юридический адрес продавца",
+        needBank: true, detailsLabel: "Наименование товара (марка, модель, артикул)",
         sampleDetails: "Смартфон, приобретённый по чеку. В течение гарантийного срока перестал заряжаться и выключается.",
-        introTemplate: (d) =>
-          `От покупателя: <span class="hl">${esc(d.p1)}</span>. Кому: <span class="hl">${esc(d.p2)}</span>. Мною был приобретён товар стоимостью <span class="hl">${formatRub(d.amount)} ₽</span>. В ходе эксплуатации выявлены существенные недостатки: <span class="hl">${esc(d.details)}</span>. На основании ст. 18 Закона РФ «О защите прав потребителей» требую расторгнуть договор купли-продажи и вернуть уплаченную сумму в срок <span class="hl">${esc(d.term)}</span>.`
+        introTemplate: (d) => `Покупатель <span class="hl">${esc(d.p1)}</span> предъявляет претензию <span class="hl">${esc(d.p2)}</span> по товару <span class="hl">${esc(d.details)}</span> стоимостью <span class="hl">${formatRub(d.amount)} ₽</span>. Недостатки: <span class="hl">${esc(d.defect_description || d.details)}</span>. Требование возврата — в срок <span class="hl">${esc(d.term)}</span>.`
       },
       {
-        slug: "vozvrat-usluga",
-        category: "claims",
-        tag: "Возврат денег",
-        title: "Заявление на возврат за навязанную услугу / курс",
-        docTitle: "ЗАЯВЛЕНИЕ ОБ ОТКАЗЕ ОТ УСЛУГ И ВОЗВРАТЕ СРЕДСТВ",
-        price: 99,
+        slug: "vozvrat-usluga", category: "claims", tag: "Возврат денег", title: "Заявление на возврат за навязанную услугу / курс",
+        docTitle: "ЗАЯВЛЕНИЕ ОБ ОТКАЗЕ ОТ УСЛУГ И ВОЗВРАТЕ СРЕДСТВ", price: 99,
         desc: "Для отказа от онлайн-курса, абонемента, сертификата или дополнительной услуги по ст. 32 ЗоЗПП.",
         includes: ["Заявление на возврат", "Формулировка по ст. 32 ЗоЗПП", "Блок реквизитов для возврата"],
-        partyOneLabel: "ФИО заказчика",
-        partyOneDocLabel: "Паспорт / контактные данные заказчика",
-        partyOneAddrLabel: "Адрес регистрации заказчика",
-        partyTwoLabel: "Исполнитель (онлайн-школа / компания)",
-        partyTwoDocLabel: "ИНН / ОГРН исполнителя (если известен)",
-        partyTwoAddrLabel: "Юридический адрес исполнителя",
-        needBank: true,
-        detailsLabel: "Название услуги / курса и причина отказа",
-        sampleDetails: "Онлайн-курс по обучению, доступ не использован, от исполнения договора отказываюсь в одностороннем порядке.",
-        introTemplate: (d) =>
-          `Я, <span class="hl">${esc(d.p1)}</span>, оплатил(а) услуги <span class="hl">${esc(d.p2)}</span> на сумму <span class="hl">${formatRub(d.amount)} ₽</span> (<span class="hl">${esc(d.details)}</span>). Руководствуясь ст. 32 Закона РФ «О защите прав потребителей» и ст. 782 ГК РФ, уведомляю об отказе от исполнения договора и прошу вернуть денежные средства в течение <span class="hl">${esc(d.term)}</span>.`
+        partyOneLabel: "ФИО заказчика", partyOneDocLabel: "Паспорт / контактные данные заказчика", partyOneAddrLabel: "Адрес регистрации заказчика",
+        partyTwoLabel: "Исполнитель (онлайн-школа / компания)", partyTwoDocLabel: "ИНН / ОГРН исполнителя (если известен)", partyTwoAddrLabel: "Юридический адрес исполнителя",
+        needBank: true, detailsLabel: "Название услуги / курса и причина отказа",
+        sampleDetails: "Онлайн-курс по обучению, доступ не использован.",
+        introTemplate: (d) => `Заказчик <span class="hl">${esc(d.p1)}</span> отказывается от услуг <span class="hl">${esc(d.p2)}</span> на сумму <span class="hl">${formatRub(d.amount)} ₽</span> (<span class="hl">${esc(d.details)}</span>) и просит вернуть средства в срок <span class="hl">${esc(d.term)}</span>.`
       },
       {
-        slug: "pretensia-sroki",
-        category: "claims",
-        tag: "Возврат денег",
-        title: "Претензия за нарушение сроков доставки или работ",
-        docTitle: "ПРЕТЕНЗИЯ О НАРУШЕНИИ СРОКОВ ИСПОЛНЕНИЯ ОБЯЗАТЕЛЬСТВ",
-        price: 99,
+        slug: "pretensia-sroki", category: "claims", tag: "Возврат денег", title: "Претензия за нарушение сроков доставки или работ",
+        docTitle: "ПРЕТЕНЗИЯ О НАРУШЕНИИ СРОКОВ ИСПОЛНЕНИЯ ОБЯЗАТЕЛЬСТВ", price: 99,
         desc: "Требование вернуть предоплату или выплатить неустойку за просрочку заказа, мебели или ремонта.",
         includes: ["Претензия о просрочке", "Требование о неустойке", "Порядок направления"],
-        partyOneLabel: "ФИО заказчика",
-        partyOneDocLabel: "Паспорт / контакты заказчика",
-        partyOneAddrLabel: "Адрес заказчика",
-        partyTwoLabel: "Подрядчик / продавец",
-        partyTwoDocLabel: "ИНН / ОГРН подрядчика (если известен)",
-        partyTwoAddrLabel: "Адрес подрядчика",
-        needBank: true,
-        detailsLabel: "Что заказано и какой срок нарушен",
-        sampleDetails: "Изготовление и доставка кухонного гарнитура по договору. Просрочка составляет более 14 календарных дней.",
-        introTemplate: (d) =>
-          `Между <span class="hl">${esc(d.p1)}</span> и <span class="hl">${esc(d.p2)}</span> заключён договор на сумму <span class="hl">${formatRub(d.amount)} ₽</span>. Обязательства (<span class="hl">${esc(d.details)}</span>) в согласованный срок не исполнены. Требую исполнить обязательство либо вернуть уплаченную сумму в течение <span class="hl">${esc(d.term)}</span>.`
+        partyOneLabel: "ФИО заказчика", partyOneDocLabel: "Паспорт / контакты заказчика", partyOneAddrLabel: "Адрес заказчика",
+        partyTwoLabel: "Подрядчик / продавец", partyTwoDocLabel: "ИНН / ОГРН подрядчика (если известен)", partyTwoAddrLabel: "Адрес подрядчика",
+        needBank: true, detailsLabel: "Что заказано и какой срок нарушен",
+        sampleDetails: "Изготовление и доставка кухонного гарнитура.",
+        introTemplate: (d) => `Между <span class="hl">${esc(d.p1)}</span> и <span class="hl">${esc(d.p2)}</span> заключён договор на <span class="hl">${formatRub(d.amount)} ₽</span> (<span class="hl">${esc(d.details)}</span>). Срок возврата/исполнения: <span class="hl">${esc(d.term)}</span>.`
       },
       {
-        slug: "raspiska-zadatok",
-        category: "realty",
-        tag: "Недвижимость",
-        title: "Расписка о получении задатка / аванса",
-        docTitle: "РАСПИСКА В ПОЛУЧЕНИИ ДЕНЕЖНЫХ СРЕДСТВ (ЗАДАТКА)",
-        price: 99,
+        slug: "raspiska-zadatok", category: "realty", tag: "Недвижимость", title: "Расписка о получении задатка / аванса",
+        docTitle: "РАСПИСКА В ПОЛУЧЕНИИ ДЕНЕЖНЫХ СРЕДСТВ (ЗАДАТКА)", price: 99,
         desc: "Фиксирует передачу денег при бронировании квартиры, дома или автомобиля до основной сделки.",
         includes: ["Расписка о получении средств", "Условия возврата / удержания", "Графа свидетелей"],
-        partyOneLabel: "ФИО получателя денег (продавца)",
-        partyOneDocLabel: "Паспорт получателя (серия, номер, кем выдан)",
-        partyOneAddrLabel: "Адрес регистрации получателя",
-        partyTwoLabel: "ФИО передающего деньги (покупателя)",
-        partyTwoDocLabel: "Паспорт покупателя (серия, номер, кем выдан)",
-        partyTwoAddrLabel: "Адрес регистрации покупателя",
-        needBank: false,
-        detailsLabel: "За какой объект передаются деньги и срок основной сделки",
-        sampleDetails: "В счёт предстоящей покупки квартиры по адресу: г. Санкт-Петербург, Комендантский пр., д. 15.",
-        introTemplate: (d) =>
-          `Я, <span class="hl">${esc(d.p1)}</span>, получил(а) от гражданина РФ <span class="hl">${esc(d.p2)}</span> денежные средства в размере <span class="hl">${formatRub(d.amount)} ₽</span> в качестве задатка (<span class="hl">${esc(d.details)}</span>). Основной договор Стороны обязуются заключить в срок не позднее <span class="hl">${esc(d.term)}</span>.`
+        partyOneLabel: "ФИО получателя денег (продавца)", partyOneDocLabel: "Паспорт получателя", partyOneAddrLabel: "Адрес получателя",
+        partyTwoLabel: "ФИО передающего деньги (покупателя)", partyTwoDocLabel: "Паспорт покупателя", partyTwoAddrLabel: "Адрес покупателя",
+        needBank: false, detailsLabel: "За какой объект передаются деньги и срок основной сделки",
+        sampleDetails: "В счёт покупки квартиры.",
+        introTemplate: (d) => `<span class="hl">${esc(d.p1)}</span> получил(а) от <span class="hl">${esc(d.p2)}</span> задаток <span class="hl">${formatRub(d.amount)} ₽</span> (<span class="hl">${esc(d.details)}</span>), срок: <span class="hl">${esc(d.term)}</span>.`
       },
       {
-        slug: "dogovor-uslug-sz",
-        category: "business",
-        tag: "Работа и услуги",
-        title: "Договор оказания услуг с самозанятым / ИП",
-        docTitle: "ДОГОВОР ВОЗМЕЗДНОГО ОКАЗАНИЯ УСЛУГ",
-        price: 99,
-        desc: "Закрывающий комплект для фрилансеров, мастеров и заказчиков с защитой от налоговых рисков.",
+        slug: "dogovor-uslug-sz", category: "business", tag: "Работа и услуги", title: "Договор оказания услуг с самозанятым / ИП",
+        docTitle: "ДОГОВОР ВОЗМЕЗДНОГО ОКАЗАНИЯ УСЛУГ", price: 99,
+        desc: "Закрывающий комплект для фрилансеров, мастеров и заказчиков.",
         includes: ["Договор оказания услуг", "Акт выполненных работ", "Пункт о чеке НПД"],
-        partyOneLabel: "ФИО Исполнителя (самозанятого / ИП)",
-        partyOneDocLabel: "ИНН / паспорт Исполнителя",
-        partyOneAddrLabel: "Адрес регистрации Исполнителя",
-        partyTwoLabel: "Заказчик (ООО, ИП или физлицо)",
-        partyTwoDocLabel: "ИНН / ОГРН / паспорт Заказчика",
-        partyTwoAddrLabel: "Адрес Заказчика",
-        needBank: true,
-        detailsLabel: "Перечень услуг / работ и результат",
-        sampleDetails: "Разработка веб-сайта, настройка аналитики и передача исходных файлов заказчику.",
-        introTemplate: (d) =>
-          `<span class="hl">${esc(d.p1)}</span>, применяющий специальный налоговый режим «Налог на профессиональный доход» («Исполнитель»), и <span class="hl">${esc(d.p2)}</span> («Заказчик») заключили договор: Исполнитель обязуется оказать услуги (<span class="hl">${esc(d.details)}</span>) в срок <span class="hl">${esc(d.term)}</span>, а Заказчик оплачивает их в размере <span class="hl">${formatRub(d.amount)} ₽</span>.`
+        partyOneLabel: "ФИО Исполнителя", partyOneDocLabel: "ИНН / паспорт Исполнителя", partyOneAddrLabel: "Адрес Исполнителя",
+        partyTwoLabel: "Заказчик", partyTwoDocLabel: "ИНН / ОГРН / паспорт Заказчика", partyTwoAddrLabel: "Адрес Заказчика",
+        needBank: true, detailsLabel: "Перечень услуг / работ и результат",
+        sampleDetails: "Разработка веб-сайта.",
+        introTemplate: (d) => `Исполнитель <span class="hl">${esc(d.p1)}</span> и Заказчик <span class="hl">${esc(d.p2)}</span> согласовали услуги (<span class="hl">${esc(d.details)}</span>) на <span class="hl">${formatRub(d.amount)} ₽</span>, срок <span class="hl">${esc(d.term)}</span>.`
       },
       {
-        slug: "dogovor-kupli-prodazhi-avto",
-        category: "business",
-        tag: "Авто",
-        title: "Договор купли-продажи автомобиля (ДКП)",
-        docTitle: "ДОГОВОР КУПЛИ-ПРОДАЖИ ТРАНСПОРТНОГО СРЕДСТВА",
-        price: 99,
-        desc: "Актуальный бланк для ГИБДД с актом приёма-передачи и фиксацией отсутствия залогов.",
+        slug: "dogovor-kupli-prodazhi-avto", category: "business", tag: "Авто", title: "Договор купли-продажи автомобиля (ДКП)",
+        docTitle: "ДОГОВОР КУПЛИ-ПРОДАЖИ ТРАНСПОРТНОГО СРЕДСТВА", price: 99,
+        desc: "Актуальный бланк для ГИБДД с актом приёма-передачи.",
         includes: ["Договор купли-продажи ТС", "Акт приёма-передачи авто", "Расписка в получении оплаты"],
-        partyOneLabel: "ФИО Продавца автомобиля",
-        partyOneDocLabel: "Паспорт Продавца (серия, номер, кем выдан)",
-        partyOneAddrLabel: "Адрес регистрации Продавца",
-        partyTwoLabel: "ФИО Покупателя автомобиля",
-        partyTwoDocLabel: "Паспорт Покупателя (серия, номер, кем выдан)",
-        partyTwoAddrLabel: "Адрес регистрации Покупателя",
-        needBank: false,
-        detailsLabel: "Марка, модель, год выпуска, VIN и госномер",
-        sampleDetails: "Kia Rio, 2019 г.в., VIN Z94C241BBKR000000, гос. рег. знак А123ВС178.",
-        introTemplate: (d) =>
-          `Продавец <span class="hl">${esc(d.p1)}</span> передаёт в собственность Покупателю <span class="hl">${esc(d.p2)}</span> транспортное средство: <span class="hl">${esc(d.details)}</span>. Стоимость автомобиля согласована Сторонами и составляет <span class="hl">${formatRub(d.amount)} ₽</span>. Передача ТС осуществляется в срок <span class="hl">${esc(d.term)}</span>.`
+        partyOneLabel: "ФИО Продавца", partyOneDocLabel: "Паспорт Продавца", partyOneAddrLabel: "Адрес Продавца",
+        partyTwoLabel: "ФИО Покупателя", partyTwoDocLabel: "Паспорт Покупателя", partyTwoAddrLabel: "Адрес Покупателя",
+        needBank: false, detailsLabel: "Марка, модель, год выпуска, VIN и госномер",
+        sampleDetails: "Kia Rio, 2019 г.в.",
+        introTemplate: (d) => `Продавец <span class="hl">${esc(d.p1)}</span> передаёт Покупателю <span class="hl">${esc(d.p2)}</span> ТС <span class="hl">${esc(d.details)}</span> за <span class="hl">${formatRub(d.amount)} ₽</span>, срок <span class="hl">${esc(d.term)}</span>.`
       },
       {
-        slug: "dolgovaya-raspiska",
-        category: "business",
-        tag: "Финансы",
-        title: "Долговая расписка между физическими лицами",
-        docTitle: "ДОГОВОР ЗАЙМА И ДОЛГОВАЯ РАСПИСКА",
-        price: 99,
-        desc: "Грамотная фиксация передачи денег в долг с датой возврата и ответственностью за просрочку.",
-        includes: ["Договор беспроцентного займа", "Долговая расписка", "Условия досрочного возврата"],
-        partyOneLabel: "ФИО Заёмщика (кто берёт деньги)",
-        partyOneDocLabel: "Паспорт Заёмщика (серия, номер, кем выдан)",
-        partyOneAddrLabel: "Адрес регистрации Заёмщика",
-        partyTwoLabel: "ФИО Займодавца (кто даёт деньги)",
-        partyTwoDocLabel: "Паспорт Займодавца (серия, номер, кем выдан)",
-        partyTwoAddrLabel: "Адрес регистрации Займодавца",
-        needBank: false,
-        detailsLabel: "Способ передачи денег и порядок возврата",
-        sampleDetails: "Денежные средства переданы наличными в момент подписания расписки, возврат единым платежом.",
-        introTemplate: (d) =>
-          `Я, <span class="hl">${esc(d.p1)}</span>, получил(а) в долг от гражданина РФ <span class="hl">${esc(d.p2)}</span> денежную сумму в размере <span class="hl">${formatRub(d.amount)} ₽</span> (<span class="hl">${esc(d.details)}</span>) и обязуюсь вернуть указанную сумму в полном объёме в срок <span class="hl">${esc(d.term)}</span>.`
+        slug: "dolgovaya-raspiska", category: "business", tag: "Финансы", title: "Долговая расписка между физическими лицами",
+        docTitle: "ДОГОВОР ЗАЙМА И ДОЛГОВАЯ РАСПИСКА", price: 99,
+        desc: "Фиксация передачи денег в долг с датой возврата.",
+        includes: ["Договор беспроцентного займа", "Долговая расписка", "Условия возврата"],
+        partyOneLabel: "ФИО Заёмщика", partyOneDocLabel: "Паспорт Заёмщика", partyOneAddrLabel: "Адрес Заёмщика",
+        partyTwoLabel: "ФИО Займодавца", partyTwoDocLabel: "Паспорт Займодавца", partyTwoAddrLabel: "Адрес Займодавца",
+        needBank: false, detailsLabel: "Способ передачи денег и порядок возврата",
+        sampleDetails: "Наличными в момент подписания.",
+        introTemplate: (d) => `Заёмщик <span class="hl">${esc(d.p1)}</span> получил(а) от <span class="hl">${esc(d.p2)}</span> займ <span class="hl">${formatRub(d.amount)} ₽</span> (<span class="hl">${esc(d.details)}</span>) до <span class="hl">${esc(d.term)}</span>.`
       }
     ];
 
@@ -1393,7 +536,6 @@
     const downloadBannerTitle = document.getElementById("downloadBannerTitle");
     const downloadBannerSub = document.getElementById("downloadBannerSub");
     const downloadBannerActions = document.getElementById("downloadBannerActions");
-
     const catalogGrid = document.getElementById("catalogGrid");
     const docSelect = document.getElementById("docSelect");
     const cityInput = document.getElementById("cityInput");
@@ -1409,8 +551,11 @@
     const bankDetailsField = document.getElementById("bankDetailsField");
     const bankDetailsInput = document.getElementById("bankDetailsInput");
     const detailsInput = document.getElementById("detailsInput");
-
     const rentExtraFields = document.getElementById("rentExtraFields");
+    const claimExtraFields = document.getElementById("claimExtraFields");
+    const purchaseDateInput = document.getElementById("purchaseDateInput");
+    const orderNumberInput = document.getElementById("orderNumberInput");
+    const defectDescInput = document.getElementById("defectDescInput");
     const egnrInput = document.getElementById("egnrInput");
     const areaInput = document.getElementById("areaInput");
     const roomsInput = document.getElementById("roomsInput");
@@ -1422,7 +567,6 @@
     const meterColdInput = document.getElementById("meterColdInput");
     const meterHotInput = document.getElementById("meterHotInput");
     const meterElecInput = document.getElementById("meterElecInput");
-
     const builderHeading = document.getElementById("builderHeading");
     const builderSub = document.getElementById("builderSub");
     const partyOneLabel = document.getElementById("partyOneLabel");
@@ -1432,7 +576,6 @@
     const partyTwoDocLabel = document.getElementById("partyTwoDocLabel");
     const partyTwoAddrLabel = document.getElementById("partyTwoAddrLabel");
     const detailsLabel = document.getElementById("detailsLabel");
-
     const previewTitle = document.getElementById("previewTitle");
     const pvCity = document.getElementById("pvCity");
     const pvDate = document.getElementById("pvDate");
@@ -1446,38 +589,15 @@
 
     function setTodayDate() {
       const now = new Date();
-      const dd = String(now.getDate()).padStart(2, "0");
-      const mm = String(now.getMonth() + 1).padStart(2, "0");
-      dateInput.value = `${dd}.${mm}.${now.getFullYear()}`;
+      dateInput.value = `${String(now.getDate()).padStart(2, "0")}.${String(now.getMonth() + 1).padStart(2, "0")}.${now.getFullYear()}`;
     }
-
-    function esc(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function formatRub(val) {
-      const n = Number(val) || 0;
-      return n.toLocaleString("ru-RU");
-    }
-
-    function isValidHttpUrl(url) {
-      return typeof url === "string" && /^https?:\/\//i.test(url.trim());
-    }
+    function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function formatRub(v) { return (Number(v) || 0).toLocaleString("ru-RU"); }
+    function isValidHttpUrl(u) { return typeof u === "string" && /^https?:\/\//i.test(u.trim()); }
 
     async function callNodul(payload) {
-      const res = await fetch(API_WEBHOOK_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      if (!res.ok) {
-        const text = await res.text().catch(() => "");
-        throw new Error(`HTTP ${res.status}: ${text.slice(0, 120)}`);
-      }
+      const res = await fetch(API_WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return res.json();
     }
 
@@ -1489,9 +609,7 @@
             <span class="doc-tag">${doc.tag}</span>
             <h3>${doc.title}</h3>
             <p>${doc.desc}</p>
-            <ul class="doc-includes">
-              ${doc.includes.map(i => `<li>${i}</li>`).join("")}
-            </ul>
+            <ul class="doc-includes">${doc.includes.map(i => `<li>${i}</li>`).join("")}</ul>
           </div>
           <div class="doc-footer">
             <div class="price">${doc.price} ₽ <small>DOCX + PDF</small></div>
@@ -1502,9 +620,7 @@
     }
 
     function initSelect() {
-      docSelect.innerHTML = DOCUMENTS.map(d =>
-        `<option value="${d.slug}">${d.title} (${d.price} ₽)</option>`
-      ).join("");
+      docSelect.innerHTML = DOCUMENTS.map(d => `<option value="${d.slug}">${d.title} (${d.price} ₽)</option>`).join("");
     }
 
     function selectDocument(slug, scrollToForm = false) {
@@ -1524,17 +640,16 @@
       detailsLabel.textContent = doc.detailsLabel;
       bankDetailsField.style.display = doc.needBank ? "block" : "none";
       rentExtraFields.style.display = doc.slug === "dogovor-arendy" ? "block" : "none";
+      claimExtraFields.style.display = doc.slug === "pretensia-tovar" ? "block" : "none";
       detailsInput.value = doc.sampleDetails;
+      if (doc.slug === "pretensia-tovar") termInput.value = "10 календарных дней";
+      if (doc.slug === "dogovor-arendy") termInput.value = "11 месяцев";
 
       payBtn.textContent = `Скачать DOCX + PDF за ${doc.price} ₽`;
       previewOrderTag.textContent = "Готов к сборке";
       statusBox.classList.remove("show");
-
       updatePreview();
-
-      if (scrollToForm) {
-        document.getElementById("constructor").scrollIntoView({ behavior: "smooth" });
-      }
+      if (scrollToForm) document.getElementById("constructor").scrollIntoView({ behavior: "smooth" });
     }
 
     function collectAnswers() {
@@ -1555,32 +670,21 @@
         details: detailsInput.value.trim(),
         customer_email: ""
       };
-
       if (doc.slug === "dogovor-arendy") {
-        const hvs = meterColdInput.value.trim();
-        const gvs = meterHotInput.value.trim();
-        const electricity = meterElecInput.value.trim();
-        const condition = conditionInput.value.trim();
-
-        base.contract_amount = amountVal;
-        base.deposit = amountVal;
-        base.egnr = egnrInput.value.trim();
-        base.area = areaInput.value.trim();
-        base.rooms = roomsInput.value.trim();
-        base.floor = floorInput.value.trim();
-        base.pay_day = payDayInput.value.trim() || "5";
-        base.residents = residentsInput.value.trim();
-        base.keys_count = keysCountInput.value.trim();
-        base.condition = condition;
-        base.hvs = hvs;
-        base.gvs = gvs;
-        base.electricity = electricity;
-        // Алиасы на случай промежуточного маппинга
-        base.meter_cold = hvs;
-        base.meter_hot = gvs;
-        base.meter_elec = electricity;
+        Object.assign(base, {
+          contract_amount: amountVal, deposit: amountVal,
+          egnr: egnrInput.value.trim(), area: areaInput.value.trim(), rooms: roomsInput.value.trim(), floor: floorInput.value.trim(),
+          pay_day: payDayInput.value.trim() || "5", residents: residentsInput.value.trim(), keys_count: keysCountInput.value.trim(),
+          condition: conditionInput.value.trim(), hvs: meterColdInput.value.trim(), gvs: meterHotInput.value.trim(), electricity: meterElecInput.value.trim()
+        });
       }
-
+      if (doc.slug === "pretensia-tovar") {
+        Object.assign(base, {
+          purchase_date: purchaseDateInput.value.trim(),
+          order_number: orderNumberInput.value.trim(),
+          defect_description: defectDescInput.value.trim()
+        });
+      }
       return base;
     }
 
@@ -1588,124 +692,66 @@
       const doc = DOCUMENTS.find(d => d.slug === currentSlug) || DOCUMENTS[0];
       const ans = collectAnswers();
       const data = {
-        city: ans.city || "Санкт-Петербург",
-        date: ans.date || dateInput.value,
-        p1: ans.party_one || "Не указано",
-        p2: ans.party_two || "Не указано",
-        amount: ans.amount || doc.price,
-        term: ans.term || "не указан",
-        pay_day: ans.pay_day || "5",
-        details: ans.details || doc.sampleDetails
+        city: ans.city || "Санкт-Петербург", date: ans.date || dateInput.value,
+        p1: ans.party_one || "Не указано", p2: ans.party_two || "Не указано",
+        amount: ans.amount || doc.price, term: ans.term || "не указан",
+        defect_description: ans.defect_description || "", details: ans.details || doc.sampleDetails
       };
-
       previewTitle.textContent = doc.docTitle;
       pvCity.textContent = data.city;
       pvDate.textContent = data.date;
       previewVisibleBody.innerHTML = `<p>1.1. ${doc.introTemplate(data)}</p>`;
 
       const reqLines = [];
-      if (ans.party_one_doc || ans.party_one_address) {
-        reqLines.push(`<div><strong>Сторона 1:</strong> ${esc(ans.party_one_doc)} ${ans.party_one_address ? "• " + esc(ans.party_one_address) : ""}</div>`);
+      if (ans.party_one_doc || ans.party_one_address) reqLines.push(`<div><strong>Сторона 1:</strong> ${esc(ans.party_one_doc)} ${ans.party_one_address ? "• " + esc(ans.party_one_address) : ""}</div>`);
+      if (ans.party_two_doc || ans.party_two_address) reqLines.push(`<div><strong>Сторона 2:</strong> ${esc(ans.party_two_doc)} ${ans.party_two_address ? "• " + esc(ans.party_two_address) : ""}</div>`);
+      if (doc.slug === "pretensia-tovar") {
+        if (ans.purchase_date) reqLines.push(`<div><strong>Дата покупки:</strong> ${esc(ans.purchase_date)}</div>`);
+        if (ans.order_number) reqLines.push(`<div><strong>Заказ / чек:</strong> ${esc(ans.order_number)}</div>`);
       }
-      if (ans.party_two_doc || ans.party_two_address) {
-        reqLines.push(`<div><strong>Сторона 2:</strong> ${esc(ans.party_two_doc)} ${ans.party_two_address ? "• " + esc(ans.party_two_address) : ""}</div>`);
-      }
-      if (doc.slug === "dogovor-arendy") {
-        const props = [];
-        if (ans.area) props.push(`${esc(ans.area)} кв. м`);
-        if (ans.rooms) props.push(`комнат: ${esc(ans.rooms)}`);
-        if (ans.floor) props.push(`этаж ${esc(ans.floor)}`);
-        if (props.length) reqLines.push(`<div><strong>Характеристики:</strong> ${props.join(", ")}</div>`);
-        if (ans.egnr) reqLines.push(`<div><strong>Право собственности:</strong> ${esc(ans.egnr)}</div>`);
-        if (ans.residents) reqLines.push(`<div><strong>Проживают также:</strong> ${esc(ans.residents)}</div>`);
-        if (ans.condition) reqLines.push(`<div><strong>Состояние (Акт):</strong> ${esc(ans.condition)}</div>`);
-        const meters = [];
-        if (ans.hvs) meters.push(`ХВС: ${esc(ans.hvs)}`);
-        if (ans.gvs) meters.push(`ГВС: ${esc(ans.gvs)}`);
-        if (ans.electricity) meters.push(`Эл.: ${esc(ans.electricity)}`);
-        if (meters.length) reqLines.push(`<div><strong>Счётчики:</strong> ${meters.join(", ")}</div>`);
-      }
-      if (doc.needBank && ans.bank_details) {
-        reqLines.push(`<div><strong>Реквизиты возврата:</strong> ${esc(ans.bank_details)}</div>`);
-      }
+      if (doc.needBank && ans.bank_details) reqLines.push(`<div><strong>Реквизиты возврата:</strong> ${esc(ans.bank_details)}</div>`);
       previewRequisites.innerHTML = reqLines.join("");
 
-      const allInputs = [
-        cityInput, dateInput, partyOneInput, partyOneDocInput,
-        partyOneAddrInput, partyTwoInput, partyTwoDocInput,
-        partyTwoAddrInput, amountInput, termInput, detailsInput
-      ];
-      const filledCount = allInputs.filter(el => el.value.trim().length > 0).length;
-      progressFill.style.width = `${Math.max(18, Math.round((filledCount / allInputs.length) * 100))}%`;
+      const allInputs = [cityInput, dateInput, partyOneInput, partyOneDocInput, partyOneAddrInput, partyTwoInput, partyTwoDocInput, partyTwoAddrInput, amountInput, termInput, detailsInput];
+      progressFill.style.width = `${Math.max(18, Math.round((allInputs.filter(el => el.value.trim().length > 0).length / allInputs.length) * 100))}%`;
     }
 
-    function showStatus(html) {
-      statusBox.innerHTML = html;
-      statusBox.classList.add("show");
-    }
+    function showStatus(html) { statusBox.innerHTML = html; statusBox.classList.add("show"); }
 
     function renderDownloadLinks(orderId, docxUrl, pdfUrl, filesReady = true, shouldScroll = true) {
-      const validDocx = isValidHttpUrl(docxUrl);
-      const validPdf = isValidHttpUrl(pdfUrl);
-      const ready = Boolean(filesReady) && validDocx && validPdf;
-
+      const ready = Boolean(filesReady) && isValidHttpUrl(docxUrl) && isValidHttpUrl(pdfUrl);
       downloadBanner.style.display = "block";
-
       if (!ready) {
         downloadBannerTitle.textContent = `Оплата по заказу ${orderId} подтверждена`;
-        downloadBannerSub.textContent = "Файлы ещё формируются на сервере. Страница проверит готовность автоматически...";
+        downloadBannerSub.textContent = "Файлы ещё формируются на сервере...";
         downloadBannerActions.innerHTML = "";
-        showStatus(`Оплата подтверждена. Готовим файлы по заказу <strong>${esc(orderId)}</strong>...`);
-        if (shouldScroll) {
-          downloadBanner.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
+        if (shouldScroll) downloadBanner.scrollIntoView({ behavior: "smooth", block: "start" });
         return false;
       }
-
       downloadBannerTitle.textContent = `Оплата подтверждена • Заказ ${orderId}`;
-      downloadBannerSub.textContent = "Комплект готов: скачайте редактируемый DOCX и PDF для печати.";
+      downloadBannerSub.textContent = "Комплект готов: скачайте DOCX и PDF.";
       downloadBannerActions.innerHTML = `
         <a href="${esc(docxUrl)}" target="_blank" rel="noopener" class="btn btn-primary" style="min-width:210px;">Скачать Word (.DOCX)</a>
         <a href="${esc(pdfUrl)}" target="_blank" rel="noopener" class="btn btn-gold" style="min-width:210px;">Скачать PDF (.PDF)</a>
       `;
-
-      showStatus(`
-        Оплата подтверждена! Скачайте ваш готовый комплект:<br/>
-        <a href="${esc(docxUrl)}" target="_blank" rel="noopener" style="color:#6ee7b7; text-decoration:underline; font-weight:700;">Скачать Word (.DOCX)</a>
-        &nbsp;|&nbsp;
-        <a href="${esc(pdfUrl)}" target="_blank" rel="noopener" style="color:#6ee7b7; text-decoration:underline; font-weight:700;">Скачать PDF (.PDF)</a>
-      `);
-
-      if (shouldScroll) {
-        downloadBanner.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
+      if (shouldScroll) downloadBanner.scrollIntoView({ behavior: "smooth", block: "start" });
       return true;
     }
 
     async function prepareServerDocument() {
       const doc = DOCUMENTS.find(d => d.slug === currentSlug) || DOCUMENTS[0];
-      const payload = {
-        action: "prepare",
-        doc_slug: doc.slug,
-        answers: collectAnswers()
-      };
-
       prepareBtn.disabled = true;
       prepareBtn.textContent = "Собираем файл...";
-
       try {
-        const data = await callNodul(payload);
-        if (!data.order_id) {
-          throw new Error("Не получен order_id");
-        }
+        const data = await callNodul({ action: "prepare", doc_slug: doc.slug, answers: collectAnswers() });
+        if (!data.order_id) throw new Error("Не получен order_id");
         preparedOrderId = data.order_id;
         localStorage.setItem("last_doc_order_id", preparedOrderId);
         previewOrderTag.textContent = `Заказ #${preparedOrderId.slice(0, 12)}`;
-        showStatus(`Черновик сохранён (заказ <strong>${esc(preparedOrderId)}</strong>). Нажмите «Скачать DOCX + PDF», чтобы перейти к оплате.`);
+        showStatus(`Черновик сохранён (заказ <strong>${esc(preparedOrderId)}</strong>).`);
         return true;
       } catch (err) {
-        previewOrderTag.textContent = "Ошибка связи";
-        showStatus(`Не удалось связаться с Нодуль: <code>${esc(err.message)}</code>.`);
+        showStatus(`Ошибка: <code>${esc(err.message)}</code>`);
         return false;
       } finally {
         prepareBtn.disabled = false;
@@ -1714,90 +760,49 @@
     }
 
     async function handlePayAndDownload() {
-      if (!preparedOrderId) {
-        const ok = await prepareServerDocument();
-        if (!ok || !preparedOrderId) return;
-      }
-
+      if (!preparedOrderId && !(await prepareServerDocument())) return;
       const doc = DOCUMENTS.find(d => d.slug === currentSlug) || DOCUMENTS[0];
       const returnUrl = `${window.location.origin}${window.location.pathname}?order_id=${encodeURIComponent(preparedOrderId)}`;
-
       payBtn.disabled = true;
-      const oldText = payBtn.textContent;
-      payBtn.textContent = "Переходим к оплате...";
-
       try {
-        const data = await callNodul({
-          action: "create_payment",
-          order_id: preparedOrderId,
-          doc_slug: doc.slug,
-          return_url: returnUrl,
-          answers: collectAnswers()
-        });
-
-        if (data.already_paid || data.status === "paid") {
-          renderDownloadLinks(preparedOrderId, data.docx_url, data.pdf_url, data.files_ready !== false, true);
-          return;
-        }
-        if (data.confirmation_url) {
-          localStorage.setItem("last_doc_order_id", preparedOrderId);
-          window.location.href = data.confirmation_url;
-          return;
-        }
-        throw new Error("Ответ Нодуль не содержит confirmation_url");
+        const data = await callNodul({ action: "create_payment", order_id: preparedOrderId, doc_slug: doc.slug, return_url: returnUrl, answers: collectAnswers() });
+        if (data.already_paid || data.status === "paid") { renderDownloadLinks(preparedOrderId, data.docx_url, data.pdf_url, data.files_ready !== false, true); return; }
+        if (data.confirmation_url) { window.location.href = data.confirmation_url; return; }
+        throw new Error("Нет confirmation_url");
       } catch (err) {
-        showStatus(`Не удалось создать платёж: <code>${esc(err.message)}</code>.`);
+        showStatus(`Ошибка оплаты: <code>${esc(err.message)}</code>`);
       } finally {
         payBtn.disabled = false;
-        payBtn.textContent = oldText;
       }
     }
 
     async function checkReturnedOrder(isPoll = false) {
-      if (statusPollTimer) {
-        clearTimeout(statusPollTimer);
-        statusPollTimer = null;
-      }
-
-      const params = new URLSearchParams(window.location.search);
-      const urlOrderId = params.get("order_id");
-      const orderId = urlOrderId || localStorage.getItem("last_doc_order_id");
+      if (statusPollTimer) { clearTimeout(statusPollTimer); statusPollTimer = null; }
+      const orderId = new URLSearchParams(window.location.search).get("order_id") || localStorage.getItem("last_doc_order_id");
       if (!orderId) return;
-
       preparedOrderId = orderId;
-      previewOrderTag.textContent = `Заказ #${orderId.slice(0, 12)}`;
-
       try {
         const data = await callNodul({ action: "status", order_id: orderId });
         if (data.status === "paid" || data.already_paid) {
-          const ready = data.files_ready !== false;
-          const done = renderDownloadLinks(orderId, data.docx_url, data.pdf_url, ready, !isPoll);
-          if (!done) {
-            statusPollTimer = setTimeout(() => checkReturnedOrder(true), 3500);
-          }
-        } else if (urlOrderId) {
-          showStatus(`Платёж по заказу <strong>${esc(orderId)}</strong> ещё не подтверждён (статус: ${esc(data.status || "pending")}). Обновите страницу через пару секунд.`);
+          const done = renderDownloadLinks(orderId, data.docx_url, data.pdf_url, data.files_ready !== false, !isPoll);
+          if (!done) statusPollTimer = setTimeout(() => checkReturnedOrder(true), 3500);
         }
       } catch (_) {}
     }
 
-    document.querySelectorAll(".tab").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-        btn.classList.add("active");
-        renderCatalog(btn.dataset.filter);
-      });
-    });
-
+    document.querySelectorAll(".tab").forEach(btn => btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      btn.classList.add("active");
+      renderCatalog(btn.dataset.filter);
+    }));
     docSelect.addEventListener("change", (e) => selectDocument(e.target.value, false));
     [
-      cityInput, dateInput, partyOneInput, partyOneDocInput,
-      partyOneAddrInput, partyTwoInput, partyTwoDocInput,
-      partyTwoAddrInput, amountInput, termInput, bankDetailsInput, detailsInput,
-      egnrInput, areaInput, roomsInput, floorInput, payDayInput,
-      residentsInput, conditionInput, keysCountInput, meterColdInput, meterHotInput, meterElecInput
+      cityInput, dateInput, partyOneInput, partyOneDocInput, partyOneAddrInput,
+      partyTwoInput, partyTwoDocInput, partyTwoAddrInput, amountInput, termInput,
+      bankDetailsInput, detailsInput, purchaseDateInput, orderNumberInput, defectDescInput,
+      egnrInput, areaInput, roomsInput, floorInput, payDayInput, residentsInput,
+      conditionInput, keysCountInput, meterColdInput, meterHotInput, meterElecInput
     ].forEach(el => el.addEventListener("input", updatePreview));
-
     prepareBtn.addEventListener("click", prepareServerDocument);
     payBtn.addEventListener("click", handlePayAndDownload);
 
