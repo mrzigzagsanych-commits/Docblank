@@ -68,8 +68,8 @@
       background: rgba(6, 10, 20, 0.82);
       border-bottom: 1px solid var(--card-border);
     }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
-    .logo { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 1.18rem; }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 72px; gap: 12px; flex-wrap: wrap; }
+    .logo { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 1.18rem; white-space: nowrap; }
     .logo-badge {
       width: 36px; height: 36px; border-radius: 11px;
       background: linear-gradient(135deg, #38bdf8, #2563eb 65%, #4f46e5);
@@ -85,6 +85,7 @@
       font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 600; cursor: pointer;
       transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease, background 0.18s ease;
     }
+    .nav .btn { padding: 10px 16px; font-size: 0.88rem; white-space: nowrap; }
     .btn-primary { background: linear-gradient(135deg, #3b82f6, #2563eb 60%, #0284c7); color: #fff; box-shadow: 0 12px 28px rgba(37, 99, 235, 0.38); }
     .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.08); }
     .btn-secondary { background: rgba(255, 255, 255, 0.05); color: var(--text); border: 1px solid rgba(148, 163, 184, 0.24); }
@@ -213,7 +214,15 @@
     .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; }
 
     @media (max-width: 960px) { .hero-grid, .builder-grid { grid-template-columns: 1fr; } .grid, .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nav-links { display: none; } }
-    @media (max-width: 640px) { .grid, .steps-grid, .row-2, .row-3 { grid-template-columns: 1fr; } .builder-wrap { padding: 18px; } .sheet-panel { padding: 18px; } .download-actions .btn { width: 100%; } }
+    @media (max-width: 640px) {
+      .nav { min-height: 64px; padding: 8px 0; }
+      .logo { font-size: 1.05rem; }
+      .nav .btn { padding: 8px 12px; font-size: 0.8rem; border-radius: 10px; }
+      .grid, .steps-grid, .row-2, .row-3 { grid-template-columns: 1fr; }
+      .builder-wrap { padding: 18px; }
+      .sheet-panel { padding: 18px; }
+      .download-actions .btn { width: 100%; }
+    }
   </style>
 </head>
 <body>
@@ -360,6 +369,15 @@
                 <div class="field"><label for="defectDescInput">Описание недостатка</label><textarea id="defectDescInput" placeholder="Что именно сломалось или не соответствует качеству"></textarea></div>
               </div>
 
+              <div class="extra-box" id="serviceExtraFields" style="display:none;">
+                <div class="extra-box-title">Детали оплаты и доступа для заявления (необязательно)</div>
+                <div class="row-2">
+                  <div class="field"><label for="servicePurchaseDateInput">Дата оплаты услуги / курса</label><input id="servicePurchaseDateInput" type="text" value="" placeholder="ДД.ММ.ГГГГ" /></div>
+                  <div class="field"><label for="serviceOrderNumberInput">Номер заказа / счёта / чека</label><input id="serviceOrderNumberInput" type="text" value="" placeholder="Например: № 78910" /></div>
+                </div>
+                <div class="field"><label for="serviceStatusInput">Статус доступа / фактического оказания услуг</label><textarea id="serviceStatusInput" placeholder="Например: доступ к материалам не использован / услуги фактически не оказаны"></textarea></div>
+              </div>
+
               <div class="field" id="bankDetailsField" style="display:none;">
                 <label for="bankDetailsInput">Банковские реквизиты для возврата (БИК, счёт, банк)</label>
                 <input id="bankDetailsInput" type="text" value="" placeholder="Например: БИК 044525225, р/с 40817810..." />
@@ -469,7 +487,7 @@
         partyTwoLabel: "Исполнитель (онлайн-школа / компания)", partyTwoDocLabel: "ИНН / ОГРН исполнителя (если известен)", partyTwoAddrLabel: "Юридический адрес исполнителя",
         needBank: true, detailsLabel: "Название услуги / курса и причина отказа",
         sampleDetails: "Онлайн-курс по обучению, доступ не использован.",
-        introTemplate: (d) => `Заказчик <span class="hl">${esc(d.p1)}</span> отказывается от услуг <span class="hl">${esc(d.p2)}</span> на сумму <span class="hl">${formatRub(d.amount)} ₽</span> (<span class="hl">${esc(d.details)}</span>) и просит вернуть средства в срок <span class="hl">${esc(d.term)}</span>.`
+        introTemplate: (d) => `Заказчик <span class="hl">${esc(d.p1)}</span> отказывается от услуг <span class="hl">${esc(d.p2)}</span> на сумму <span class="hl">${formatRub(d.amount)} ₽</span> (<span class="hl">${esc(d.details)}</span>). Статус: <span class="hl">${esc(d.service_status || "доступ к материалам не использован / услуги фактически не оказаны")}</span>. Возврат — в срок <span class="hl">${esc(d.term)}</span>.`
       },
       {
         slug: "pretensia-sroki", category: "claims", tag: "Возврат денег", title: "Претензия за нарушение сроков доставки или работ",
@@ -553,9 +571,13 @@
     const detailsInput = document.getElementById("detailsInput");
     const rentExtraFields = document.getElementById("rentExtraFields");
     const claimExtraFields = document.getElementById("claimExtraFields");
+    const serviceExtraFields = document.getElementById("serviceExtraFields");
     const purchaseDateInput = document.getElementById("purchaseDateInput");
     const orderNumberInput = document.getElementById("orderNumberInput");
     const defectDescInput = document.getElementById("defectDescInput");
+    const servicePurchaseDateInput = document.getElementById("servicePurchaseDateInput");
+    const serviceOrderNumberInput = document.getElementById("serviceOrderNumberInput");
+    const serviceStatusInput = document.getElementById("serviceStatusInput");
     const egnrInput = document.getElementById("egnrInput");
     const areaInput = document.getElementById("areaInput");
     const roomsInput = document.getElementById("roomsInput");
@@ -641,8 +663,9 @@
       bankDetailsField.style.display = doc.needBank ? "block" : "none";
       rentExtraFields.style.display = doc.slug === "dogovor-arendy" ? "block" : "none";
       claimExtraFields.style.display = doc.slug === "pretensia-tovar" ? "block" : "none";
+      serviceExtraFields.style.display = doc.slug === "vozvrat-usluga" ? "block" : "none";
       detailsInput.value = doc.sampleDetails;
-      if (doc.slug === "pretensia-tovar") termInput.value = "10 календарных дней";
+      if (doc.slug === "pretensia-tovar" || doc.slug === "vozvrat-usluga") termInput.value = "10 календарных дней";
       if (doc.slug === "dogovor-arendy") termInput.value = "11 месяцев";
 
       payBtn.textContent = `Скачать DOCX + PDF за ${doc.price} ₽`;
@@ -685,6 +708,13 @@
           defect_description: defectDescInput.value.trim()
         });
       }
+      if (doc.slug === "vozvrat-usluga") {
+        Object.assign(base, {
+          purchase_date: servicePurchaseDateInput.value.trim(),
+          order_number: serviceOrderNumberInput.value.trim(),
+          service_status: serviceStatusInput.value.trim()
+        });
+      }
       return base;
     }
 
@@ -695,7 +725,9 @@
         city: ans.city || "Санкт-Петербург", date: ans.date || dateInput.value,
         p1: ans.party_one || "Не указано", p2: ans.party_two || "Не указано",
         amount: ans.amount || doc.price, term: ans.term || "не указан",
-        defect_description: ans.defect_description || "", details: ans.details || doc.sampleDetails
+        defect_description: ans.defect_description || "",
+        service_status: ans.service_status || "",
+        details: ans.details || doc.sampleDetails
       };
       previewTitle.textContent = doc.docTitle;
       pvCity.textContent = data.city;
@@ -705,9 +737,9 @@
       const reqLines = [];
       if (ans.party_one_doc || ans.party_one_address) reqLines.push(`<div><strong>Сторона 1:</strong> ${esc(ans.party_one_doc)} ${ans.party_one_address ? "• " + esc(ans.party_one_address) : ""}</div>`);
       if (ans.party_two_doc || ans.party_two_address) reqLines.push(`<div><strong>Сторона 2:</strong> ${esc(ans.party_two_doc)} ${ans.party_two_address ? "• " + esc(ans.party_two_address) : ""}</div>`);
-      if (doc.slug === "pretensia-tovar") {
-        if (ans.purchase_date) reqLines.push(`<div><strong>Дата покупки:</strong> ${esc(ans.purchase_date)}</div>`);
-        if (ans.order_number) reqLines.push(`<div><strong>Заказ / чек:</strong> ${esc(ans.order_number)}</div>`);
+      if (doc.slug === "pretensia-tovar" || doc.slug === "vozvrat-usluga") {
+        if (ans.purchase_date) reqLines.push(`<div><strong>Дата оплаты / покупки:</strong> ${esc(ans.purchase_date)}</div>`);
+        if (ans.order_number) reqLines.push(`<div><strong>Заказ / счёт / чек:</strong> ${esc(ans.order_number)}</div>`);
       }
       if (doc.needBank && ans.bank_details) reqLines.push(`<div><strong>Реквизиты возврата:</strong> ${esc(ans.bank_details)}</div>`);
       previewRequisites.innerHTML = reqLines.join("");
@@ -800,6 +832,7 @@
       cityInput, dateInput, partyOneInput, partyOneDocInput, partyOneAddrInput,
       partyTwoInput, partyTwoDocInput, partyTwoAddrInput, amountInput, termInput,
       bankDetailsInput, detailsInput, purchaseDateInput, orderNumberInput, defectDescInput,
+      servicePurchaseDateInput, serviceOrderNumberInput, serviceStatusInput,
       egnrInput, areaInput, roomsInput, floorInput, payDayInput, residentsInput,
       conditionInput, keysCountInput, meterColdInput, meterHotInput, meterElecInput
     ].forEach(el => el.addEventListener("input", updatePreview));
