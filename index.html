@@ -1070,6 +1070,10 @@
                   <label for="residentsInput">Кто ещё будет проживать (ФИО, родство)</label>
                   <input id="residentsInput" type="text" value="" placeholder="Если проживает только Наниматель — оставьте пустым" />
                 </div>
+                <div class="field">
+                  <label for="conditionInput">Состояние помещения при передаче (для Акта)</label>
+                  <input id="conditionInput" type="text" value="" placeholder="Например: пригодно для проживания, замечаний нет" />
+                </div>
                 <div class="row-3">
                   <div class="field">
                     <label for="meterColdInput">Счётчик ХВС</label>
@@ -1413,6 +1417,7 @@
     const floorInput = document.getElementById("floorInput");
     const payDayInput = document.getElementById("payDayInput");
     const residentsInput = document.getElementById("residentsInput");
+    const conditionInput = document.getElementById("conditionInput");
     const keysCountInput = document.getElementById("keysCountInput");
     const meterColdInput = document.getElementById("meterColdInput");
     const meterHotInput = document.getElementById("meterHotInput");
@@ -1534,6 +1539,7 @@
 
     function collectAnswers() {
       const doc = DOCUMENTS.find(d => d.slug === currentSlug) || DOCUMENTS[0];
+      const amountVal = amountInput.value.trim() || String(doc.price);
       const base = {
         city: cityInput.value.trim(),
         date: dateInput.value.trim(),
@@ -1543,7 +1549,7 @@
         party_two: partyTwoInput.value.trim(),
         party_two_doc: partyTwoDocInput.value.trim(),
         party_two_address: partyTwoAddrInput.value.trim(),
-        amount: amountInput.value.trim() || String(doc.price),
+        amount: amountVal,
         term: termInput.value.trim(),
         bank_details: doc.needBank ? bankDetailsInput.value.trim() : "",
         details: detailsInput.value.trim(),
@@ -1551,6 +1557,13 @@
       };
 
       if (doc.slug === "dogovor-arendy") {
+        const hvs = meterColdInput.value.trim();
+        const gvs = meterHotInput.value.trim();
+        const electricity = meterElecInput.value.trim();
+        const condition = conditionInput.value.trim();
+
+        base.contract_amount = amountVal;
+        base.deposit = amountVal;
         base.egnr = egnrInput.value.trim();
         base.area = areaInput.value.trim();
         base.rooms = roomsInput.value.trim();
@@ -1558,9 +1571,14 @@
         base.pay_day = payDayInput.value.trim() || "5";
         base.residents = residentsInput.value.trim();
         base.keys_count = keysCountInput.value.trim();
-        base.meter_cold = meterColdInput.value.trim();
-        base.meter_hot = meterHotInput.value.trim();
-        base.meter_elec = meterElecInput.value.trim();
+        base.condition = condition;
+        base.hvs = hvs;
+        base.gvs = gvs;
+        base.electricity = electricity;
+        // Алиасы на случай промежуточного маппинга
+        base.meter_cold = hvs;
+        base.meter_hot = gvs;
+        base.meter_elec = electricity;
       }
 
       return base;
@@ -1600,6 +1618,12 @@
         if (props.length) reqLines.push(`<div><strong>Характеристики:</strong> ${props.join(", ")}</div>`);
         if (ans.egnr) reqLines.push(`<div><strong>Право собственности:</strong> ${esc(ans.egnr)}</div>`);
         if (ans.residents) reqLines.push(`<div><strong>Проживают также:</strong> ${esc(ans.residents)}</div>`);
+        if (ans.condition) reqLines.push(`<div><strong>Состояние (Акт):</strong> ${esc(ans.condition)}</div>`);
+        const meters = [];
+        if (ans.hvs) meters.push(`ХВС: ${esc(ans.hvs)}`);
+        if (ans.gvs) meters.push(`ГВС: ${esc(ans.gvs)}`);
+        if (ans.electricity) meters.push(`Эл.: ${esc(ans.electricity)}`);
+        if (meters.length) reqLines.push(`<div><strong>Счётчики:</strong> ${meters.join(", ")}</div>`);
       }
       if (doc.needBank && ans.bank_details) {
         reqLines.push(`<div><strong>Реквизиты возврата:</strong> ${esc(ans.bank_details)}</div>`);
@@ -1771,7 +1795,7 @@
       partyOneAddrInput, partyTwoInput, partyTwoDocInput,
       partyTwoAddrInput, amountInput, termInput, bankDetailsInput, detailsInput,
       egnrInput, areaInput, roomsInput, floorInput, payDayInput,
-      residentsInput, keysCountInput, meterColdInput, meterHotInput, meterElecInput
+      residentsInput, conditionInput, keysCountInput, meterColdInput, meterHotInput, meterElecInput
     ].forEach(el => el.addEventListener("input", updatePreview));
 
     prepareBtn.addEventListener("click", prepareServerDocument);
