@@ -389,6 +389,15 @@
                 <div class="field"><label for="delayDetailsInput">Текущий статус и переписка</label><textarea id="delayDetailsInput" placeholder="Например: оплата внесена полностью, доставка переносилась 3 раза"></textarea></div>
               </div>
 
+              <div class="extra-box" id="depositExtraFields" style="display:none;">
+                <div class="extra-box-title">Условия передачи задатка / аванса (необязательно)</div>
+                <div class="row-3">
+                  <div class="field"><label for="paymentMethodInput">Способ передачи</label><input id="paymentMethodInput" type="text" value="" placeholder="Наличные / перевод СБП" /></div>
+                  <div class="field"><label for="dealDateInput">Дата основной сделки</label><input id="dealDateInput" type="text" value="" placeholder="ДД.ММ.ГГГГ" /></div>
+                  <div class="field"><label for="returnTermInput">Срок возврата аванса</label><input id="returnTermInput" type="text" value="5 календарных дней" placeholder="Например: 5 дней" /></div>
+                </div>
+              </div>
+
               <div class="field" id="bankDetailsField" style="display:none;">
                 <label for="bankDetailsInput">Банковские реквизиты для возврата (БИК, счёт, банк)</label>
                 <input id="bankDetailsInput" type="text" value="" placeholder="Например: БИК 044525225, р/с 40817810..." />
@@ -515,12 +524,12 @@
         slug: "raspiska-zadatok", category: "realty", tag: "Недвижимость", title: "Расписка о получении задатка / аванса",
         docTitle: "РАСПИСКА В ПОЛУЧЕНИИ ДЕНЕЖНЫХ СРЕДСТВ (ЗАДАТКА)", price: 99,
         desc: "Фиксирует передачу денег при бронировании квартиры, дома или автомобиля до основной сделки.",
-        includes: ["Расписка о получении средств", "Условия возврата / удержания", "Графа свидетелей"],
+        includes: ["Расписка по ст. 380–381 ГК РФ", "Условия возврата / удержания", "Графа свидетелей"],
         partyOneLabel: "ФИО получателя денег (продавца)", partyOneDocLabel: "Паспорт получателя", partyOneAddrLabel: "Адрес получателя",
         partyTwoLabel: "ФИО передающего деньги (покупателя)", partyTwoDocLabel: "Паспорт покупателя", partyTwoAddrLabel: "Адрес покупателя",
         needBank: false, detailsLabel: "За какой объект передаются деньги и срок основной сделки",
-        sampleDetails: "В счёт покупки квартиры.",
-        introTemplate: (d) => `<span class="hl">${esc(d.p1)}</span> получил(а) от <span class="hl">${esc(d.p2)}</span> задаток <span class="hl">${formatRub(d.amount)} ₽</span> (<span class="hl">${esc(d.details)}</span>), срок: <span class="hl">${esc(d.term)}</span>.`
+        sampleDetails: "В счёт покупки квартиры по адресу: г. Санкт-Петербург, ул. Просвещения, д. 42, кв. 118.",
+        introTemplate: (d) => `<span class="hl">${esc(d.p1)}</span> получил(а) от <span class="hl">${esc(d.p2)}</span> денежные средства <span class="hl">${formatRub(d.amount)} ₽</span> (${esc(d.payment_method || "способ не указан")}) за <span class="hl">${esc(d.details)}</span>, срок основной сделки: <span class="hl">${esc(d.term)}</span>.`
       },
       {
         slug: "dogovor-uslug-sz", category: "business", tag: "Работа и услуги", title: "Договор оказания услуг с самозанятым / ИП",
@@ -584,6 +593,7 @@
     const claimExtraFields = document.getElementById("claimExtraFields");
     const serviceExtraFields = document.getElementById("serviceExtraFields");
     const delayExtraFields = document.getElementById("delayExtraFields");
+    const depositExtraFields = document.getElementById("depositExtraFields");
     const purchaseDateInput = document.getElementById("purchaseDateInput");
     const orderNumberInput = document.getElementById("orderNumberInput");
     const defectDescInput = document.getElementById("defectDescInput");
@@ -595,6 +605,9 @@
     const deadlineDateInput = document.getElementById("deadlineDateInput");
     const delayDaysInput = document.getElementById("delayDaysInput");
     const delayDetailsInput = document.getElementById("delayDetailsInput");
+    const paymentMethodInput = document.getElementById("paymentMethodInput");
+    const dealDateInput = document.getElementById("dealDateInput");
+    const returnTermInput = document.getElementById("returnTermInput");
     const egnrInput = document.getElementById("egnrInput");
     const areaInput = document.getElementById("areaInput");
     const roomsInput = document.getElementById("roomsInput");
@@ -682,9 +695,11 @@
       claimExtraFields.style.display = doc.slug === "pretensia-tovar" ? "block" : "none";
       serviceExtraFields.style.display = doc.slug === "vozvrat-usluga" ? "block" : "none";
       delayExtraFields.style.display = doc.slug === "pretensia-sroki" ? "block" : "none";
+      depositExtraFields.style.display = doc.slug === "raspiska-zadatok" ? "block" : "none";
       detailsInput.value = doc.sampleDetails;
       if (doc.slug === "pretensia-tovar" || doc.slug === "vozvrat-usluga" || doc.slug === "pretensia-sroki") termInput.value = "10 календарных дней";
       if (doc.slug === "dogovor-arendy") termInput.value = "11 месяцев";
+      if (doc.slug === "raspiska-zadatok") termInput.value = "1 месяц";
 
       payBtn.textContent = `Скачать DOCX + PDF за ${doc.price} ₽`;
       previewOrderTag.textContent = "Готов к сборке";
@@ -742,6 +757,13 @@
           delay_details: delayDetailsInput.value.trim()
         });
       }
+      if (doc.slug === "raspiska-zadatok") {
+        Object.assign(base, {
+          payment_method: paymentMethodInput.value.trim(),
+          deal_date: dealDateInput.value.trim(),
+          return_term: returnTermInput.value.trim() || "5 календарных дней"
+        });
+      }
       return base;
     }
 
@@ -756,6 +778,7 @@
         service_status: ans.service_status || "",
         deadline_date: ans.deadline_date || "",
         delay_days: ans.delay_days || "",
+        payment_method: ans.payment_method || "",
         details: ans.details || doc.sampleDetails
       };
       previewTitle.textContent = doc.docTitle;
@@ -776,6 +799,11 @@
         if (ans.deadline_date) reqLines.push(`<div><strong>Срок по договору:</strong> ${esc(ans.deadline_date)}</div>`);
         if (ans.delay_days) reqLines.push(`<div><strong>Просрочка:</strong> ${esc(ans.delay_days)}</div>`);
         if (ans.delay_details) reqLines.push(`<div><strong>Статус / переписка:</strong> ${esc(ans.delay_details)}</div>`);
+      }
+      if (doc.slug === "raspiska-zadatok") {
+        if (ans.payment_method) reqLines.push(`<div><strong>Способ передачи:</strong> ${esc(ans.payment_method)}</div>`);
+        if (ans.deal_date) reqLines.push(`<div><strong>Дата основной сделки:</strong> ${esc(ans.deal_date)}</div>`);
+        if (ans.return_term) reqLines.push(`<div><strong>Срок возврата аванса:</strong> ${esc(ans.return_term)}</div>`);
       }
       if (doc.needBank && ans.bank_details) reqLines.push(`<div><strong>Реквизиты возврата:</strong> ${esc(ans.bank_details)}</div>`);
       previewRequisites.innerHTML = reqLines.join("");
@@ -870,6 +898,7 @@
       bankDetailsInput, detailsInput, purchaseDateInput, orderNumberInput, defectDescInput,
       servicePurchaseDateInput, serviceOrderNumberInput, serviceStatusInput,
       delayOrderDateInput, delayOrderNumberInput, deadlineDateInput, delayDaysInput, delayDetailsInput,
+      paymentMethodInput, dealDateInput, returnTermInput,
       egnrInput, areaInput, roomsInput, floorInput, payDayInput, residentsInput,
       conditionInput, keysCountInput, meterColdInput, meterHotInput, meterElecInput
     ].forEach(el => el.addEventListener("input", updatePreview));
