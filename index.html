@@ -378,6 +378,17 @@
                 <div class="field"><label for="serviceStatusInput">Статус доступа / фактического оказания услуг</label><textarea id="serviceStatusInput" placeholder="Например: доступ к материалам не использован / услуги фактически не оказаны"></textarea></div>
               </div>
 
+              <div class="extra-box" id="delayExtraFields" style="display:none;">
+                <div class="extra-box-title">Сроки и просрочка для претензии (необязательно)</div>
+                <div class="row-3">
+                  <div class="field"><label for="delayOrderDateInput">Дата договора / заказа</label><input id="delayOrderDateInput" type="text" value="" placeholder="ДД.ММ.ГГГГ" /></div>
+                  <div class="field"><label for="delayOrderNumberInput">Номер заказа / договора</label><input id="delayOrderNumberInput" type="text" value="" placeholder="Например: № 4521" /></div>
+                  <div class="field"><label for="deadlineDateInput">Срок по договору</label><input id="deadlineDateInput" type="text" value="" placeholder="ДД.ММ.ГГГГ" /></div>
+                </div>
+                <div class="field"><label for="delayDaysInput">Просрочка (дней / период)</label><input id="delayDaysInput" type="text" value="" placeholder="Например: 18 календарных дней" /></div>
+                <div class="field"><label for="delayDetailsInput">Текущий статус и переписка</label><textarea id="delayDetailsInput" placeholder="Например: оплата внесена полностью, доставка переносилась 3 раза"></textarea></div>
+              </div>
+
               <div class="field" id="bankDetailsField" style="display:none;">
                 <label for="bankDetailsInput">Банковские реквизиты для возврата (БИК, счёт, банк)</label>
                 <input id="bankDetailsInput" type="text" value="" placeholder="Например: БИК 044525225, р/с 40817810..." />
@@ -493,12 +504,12 @@
         slug: "pretensia-sroki", category: "claims", tag: "Возврат денег", title: "Претензия за нарушение сроков доставки или работ",
         docTitle: "ПРЕТЕНЗИЯ О НАРУШЕНИИ СРОКОВ ИСПОЛНЕНИЯ ОБЯЗАТЕЛЬСТВ", price: 99,
         desc: "Требование вернуть предоплату или выплатить неустойку за просрочку заказа, мебели или ремонта.",
-        includes: ["Претензия о просрочке", "Требование о неустойке", "Порядок направления"],
+        includes: ["Претензия по ст. 23.1 / 28 ЗоЗПП", "Расчёт неустойки и штрафа 50%", "Порядок направления"],
         partyOneLabel: "ФИО заказчика", partyOneDocLabel: "Паспорт / контакты заказчика", partyOneAddrLabel: "Адрес заказчика",
         partyTwoLabel: "Подрядчик / продавец", partyTwoDocLabel: "ИНН / ОГРН подрядчика (если известен)", partyTwoAddrLabel: "Адрес подрядчика",
-        needBank: true, detailsLabel: "Что заказано и какой срок нарушен",
+        needBank: true, detailsLabel: "Что заказано (товар, мебель, ремонт)",
         sampleDetails: "Изготовление и доставка кухонного гарнитура.",
-        introTemplate: (d) => `Между <span class="hl">${esc(d.p1)}</span> и <span class="hl">${esc(d.p2)}</span> заключён договор на <span class="hl">${formatRub(d.amount)} ₽</span> (<span class="hl">${esc(d.details)}</span>). Срок возврата/исполнения: <span class="hl">${esc(d.term)}</span>.`
+        introTemplate: (d) => `Заказчик <span class="hl">${esc(d.p1)}</span> предъявляет претензию <span class="hl">${esc(d.p2)}</span> по обязательству <span class="hl">${esc(d.details)}</span> на сумму <span class="hl">${formatRub(d.amount)} ₽</span>${d.deadline_date ? `, срок по договору: <span class="hl">${esc(d.deadline_date)}</span>` : ""}${d.delay_days ? `, просрочка: <span class="hl">${esc(d.delay_days)}</span>` : ""}. Срок ответа: <span class="hl">${esc(d.term)}</span>.`
       },
       {
         slug: "raspiska-zadatok", category: "realty", tag: "Недвижимость", title: "Расписка о получении задатка / аванса",
@@ -572,12 +583,18 @@
     const rentExtraFields = document.getElementById("rentExtraFields");
     const claimExtraFields = document.getElementById("claimExtraFields");
     const serviceExtraFields = document.getElementById("serviceExtraFields");
+    const delayExtraFields = document.getElementById("delayExtraFields");
     const purchaseDateInput = document.getElementById("purchaseDateInput");
     const orderNumberInput = document.getElementById("orderNumberInput");
     const defectDescInput = document.getElementById("defectDescInput");
     const servicePurchaseDateInput = document.getElementById("servicePurchaseDateInput");
     const serviceOrderNumberInput = document.getElementById("serviceOrderNumberInput");
     const serviceStatusInput = document.getElementById("serviceStatusInput");
+    const delayOrderDateInput = document.getElementById("delayOrderDateInput");
+    const delayOrderNumberInput = document.getElementById("delayOrderNumberInput");
+    const deadlineDateInput = document.getElementById("deadlineDateInput");
+    const delayDaysInput = document.getElementById("delayDaysInput");
+    const delayDetailsInput = document.getElementById("delayDetailsInput");
     const egnrInput = document.getElementById("egnrInput");
     const areaInput = document.getElementById("areaInput");
     const roomsInput = document.getElementById("roomsInput");
@@ -664,8 +681,9 @@
       rentExtraFields.style.display = doc.slug === "dogovor-arendy" ? "block" : "none";
       claimExtraFields.style.display = doc.slug === "pretensia-tovar" ? "block" : "none";
       serviceExtraFields.style.display = doc.slug === "vozvrat-usluga" ? "block" : "none";
+      delayExtraFields.style.display = doc.slug === "pretensia-sroki" ? "block" : "none";
       detailsInput.value = doc.sampleDetails;
-      if (doc.slug === "pretensia-tovar" || doc.slug === "vozvrat-usluga") termInput.value = "10 календарных дней";
+      if (doc.slug === "pretensia-tovar" || doc.slug === "vozvrat-usluga" || doc.slug === "pretensia-sroki") termInput.value = "10 календарных дней";
       if (doc.slug === "dogovor-arendy") termInput.value = "11 месяцев";
 
       payBtn.textContent = `Скачать DOCX + PDF за ${doc.price} ₽`;
@@ -715,6 +733,15 @@
           service_status: serviceStatusInput.value.trim()
         });
       }
+      if (doc.slug === "pretensia-sroki") {
+        Object.assign(base, {
+          order_date: delayOrderDateInput.value.trim(),
+          order_number: delayOrderNumberInput.value.trim(),
+          deadline_date: deadlineDateInput.value.trim(),
+          delay_days: delayDaysInput.value.trim(),
+          delay_details: delayDetailsInput.value.trim()
+        });
+      }
       return base;
     }
 
@@ -727,6 +754,8 @@
         amount: ans.amount || doc.price, term: ans.term || "не указан",
         defect_description: ans.defect_description || "",
         service_status: ans.service_status || "",
+        deadline_date: ans.deadline_date || "",
+        delay_days: ans.delay_days || "",
         details: ans.details || doc.sampleDetails
       };
       previewTitle.textContent = doc.docTitle;
@@ -740,6 +769,13 @@
       if (doc.slug === "pretensia-tovar" || doc.slug === "vozvrat-usluga") {
         if (ans.purchase_date) reqLines.push(`<div><strong>Дата оплаты / покупки:</strong> ${esc(ans.purchase_date)}</div>`);
         if (ans.order_number) reqLines.push(`<div><strong>Заказ / счёт / чек:</strong> ${esc(ans.order_number)}</div>`);
+      }
+      if (doc.slug === "pretensia-sroki") {
+        if (ans.order_date) reqLines.push(`<div><strong>Дата договора / заказа:</strong> ${esc(ans.order_date)}</div>`);
+        if (ans.order_number) reqLines.push(`<div><strong>Номер заказа / договора:</strong> ${esc(ans.order_number)}</div>`);
+        if (ans.deadline_date) reqLines.push(`<div><strong>Срок по договору:</strong> ${esc(ans.deadline_date)}</div>`);
+        if (ans.delay_days) reqLines.push(`<div><strong>Просрочка:</strong> ${esc(ans.delay_days)}</div>`);
+        if (ans.delay_details) reqLines.push(`<div><strong>Статус / переписка:</strong> ${esc(ans.delay_details)}</div>`);
       }
       if (doc.needBank && ans.bank_details) reqLines.push(`<div><strong>Реквизиты возврата:</strong> ${esc(ans.bank_details)}</div>`);
       previewRequisites.innerHTML = reqLines.join("");
@@ -833,6 +869,7 @@
       partyTwoInput, partyTwoDocInput, partyTwoAddrInput, amountInput, termInput,
       bankDetailsInput, detailsInput, purchaseDateInput, orderNumberInput, defectDescInput,
       servicePurchaseDateInput, serviceOrderNumberInput, serviceStatusInput,
+      delayOrderDateInput, delayOrderNumberInput, deadlineDateInput, delayDaysInput, delayDetailsInput,
       egnrInput, areaInput, roomsInput, floorInput, payDayInput, residentsInput,
       conditionInput, keysCountInput, meterColdInput, meterHotInput, meterElecInput
     ].forEach(el => el.addEventListener("input", updatePreview));
@@ -847,4 +884,3 @@
   </script>
 </body>
 </html>
-
