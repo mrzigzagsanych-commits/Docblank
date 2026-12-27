@@ -398,8 +398,22 @@
                 </div>
               </div>
 
+              <div class="extra-box" id="serviceContractExtraFields" style="display:none;">
+                <div class="extra-box-title">Условия договора с самозанятым / ИП (необязательно)</div>
+                <div class="row-3">
+                  <div class="field"><label for="contractNumberInput">Номер договора</label><input id="contractNumberInput" type="text" value="" placeholder="Например: 12/2026" /></div>
+                  <div class="field"><label for="executorStatusInput">Статус исполнителя</label><input id="executorStatusInput" type="text" value="плательщик НПД (самозанятый)" placeholder="НПД / ИП" /></div>
+                  <div class="field"><label for="serviceDeadlineInput">Дата сдачи работ</label><input id="serviceDeadlineInput" type="text" value="" placeholder="ДД.ММ.ГГГГ" /></div>
+                </div>
+                <div class="row-3">
+                  <div class="field"><label for="paymentTermsInput">Порядок оплаты</label><input id="paymentTermsInput" type="text" value="100% предоплата" placeholder="Предоплата / постоплата" /></div>
+                  <div class="field"><label for="receiptTermInput">Срок выдачи чека НПД</label><input id="receiptTermInput" type="text" value="в день поступления оплаты" placeholder="Например: в день оплаты" /></div>
+                  <div class="field"><label for="acceptanceDaysInput">Срок отказа по Акту</label><input id="acceptanceDaysInput" type="text" value="5 рабочих дней" placeholder="Например: 5 рабочих дней" /></div>
+                </div>
+              </div>
+
               <div class="field" id="bankDetailsField" style="display:none;">
-                <label for="bankDetailsInput">Банковские реквизиты для возврата (БИК, счёт, банк)</label>
+                <label for="bankDetailsInput">Банковские реквизиты для возврата / расчётов (БИК, счёт, банк)</label>
                 <input id="bankDetailsInput" type="text" value="" placeholder="Например: БИК 044525225, р/с 40817810..." />
               </div>
 
@@ -539,8 +553,8 @@
         partyOneLabel: "ФИО Исполнителя", partyOneDocLabel: "ИНН / паспорт Исполнителя", partyOneAddrLabel: "Адрес Исполнителя",
         partyTwoLabel: "Заказчик", partyTwoDocLabel: "ИНН / ОГРН / паспорт Заказчика", partyTwoAddrLabel: "Адрес Заказчика",
         needBank: true, detailsLabel: "Перечень услуг / работ и результат",
-        sampleDetails: "Разработка веб-сайта.",
-        introTemplate: (d) => `Исполнитель <span class="hl">${esc(d.p1)}</span> и Заказчик <span class="hl">${esc(d.p2)}</span> согласовали услуги (<span class="hl">${esc(d.details)}</span>) на <span class="hl">${formatRub(d.amount)} ₽</span>, срок <span class="hl">${esc(d.term)}</span>.`
+        sampleDetails: "Разработка веб-сайта, настройка форм и передача исходного кода.",
+        introTemplate: (d) => `Исполнитель <span class="hl">${esc(d.p1)}</span> (${esc(d.executor_status || "НПД / ИП")}) и Заказчик <span class="hl">${esc(d.p2)}</span> согласовали услуги (<span class="hl">${esc(d.details)}</span>) на <span class="hl">${formatRub(d.amount)} ₽</span>, срок <span class="hl">${esc(d.term)}</span>, оплата: <span class="hl">${esc(d.payment_terms || "по согласованию сторон")}</span>.`
       },
       {
         slug: "dogovor-kupli-prodazhi-avto", category: "business", tag: "Авто", title: "Договор купли-продажи автомобиля (ДКП)",
@@ -594,6 +608,7 @@
     const serviceExtraFields = document.getElementById("serviceExtraFields");
     const delayExtraFields = document.getElementById("delayExtraFields");
     const depositExtraFields = document.getElementById("depositExtraFields");
+    const serviceContractExtraFields = document.getElementById("serviceContractExtraFields");
     const purchaseDateInput = document.getElementById("purchaseDateInput");
     const orderNumberInput = document.getElementById("orderNumberInput");
     const defectDescInput = document.getElementById("defectDescInput");
@@ -608,6 +623,12 @@
     const paymentMethodInput = document.getElementById("paymentMethodInput");
     const dealDateInput = document.getElementById("dealDateInput");
     const returnTermInput = document.getElementById("returnTermInput");
+    const contractNumberInput = document.getElementById("contractNumberInput");
+    const executorStatusInput = document.getElementById("executorStatusInput");
+    const serviceDeadlineInput = document.getElementById("serviceDeadlineInput");
+    const paymentTermsInput = document.getElementById("paymentTermsInput");
+    const receiptTermInput = document.getElementById("receiptTermInput");
+    const acceptanceDaysInput = document.getElementById("acceptanceDaysInput");
     const egnrInput = document.getElementById("egnrInput");
     const areaInput = document.getElementById("areaInput");
     const roomsInput = document.getElementById("roomsInput");
@@ -696,10 +717,12 @@
       serviceExtraFields.style.display = doc.slug === "vozvrat-usluga" ? "block" : "none";
       delayExtraFields.style.display = doc.slug === "pretensia-sroki" ? "block" : "none";
       depositExtraFields.style.display = doc.slug === "raspiska-zadatok" ? "block" : "none";
+      serviceContractExtraFields.style.display = doc.slug === "dogovor-uslug-sz" ? "block" : "none";
       detailsInput.value = doc.sampleDetails;
       if (doc.slug === "pretensia-tovar" || doc.slug === "vozvrat-usluga" || doc.slug === "pretensia-sroki") termInput.value = "10 календарных дней";
       if (doc.slug === "dogovor-arendy") termInput.value = "11 месяцев";
       if (doc.slug === "raspiska-zadatok") termInput.value = "1 месяц";
+      if (doc.slug === "dogovor-uslug-sz") termInput.value = "14 календарных дней";
 
       payBtn.textContent = `Скачать DOCX + PDF за ${doc.price} ₽`;
       previewOrderTag.textContent = "Готов к сборке";
@@ -764,6 +787,17 @@
           return_term: returnTermInput.value.trim() || "5 календарных дней"
         });
       }
+      if (doc.slug === "dogovor-uslug-sz") {
+        Object.assign(base, {
+          contract_amount: amountVal,
+          contract_number: contractNumberInput.value.trim() || "б/н",
+          executor_status: executorStatusInput.value.trim() || "плательщик НПД (самозанятый)",
+          deadline_date: serviceDeadlineInput.value.trim(),
+          payment_terms: paymentTermsInput.value.trim() || "по согласованию сторон",
+          receipt_term: receiptTermInput.value.trim() || "в день поступления оплаты",
+          acceptance_days: acceptanceDaysInput.value.trim() || "5 рабочих дней"
+        });
+      }
       return base;
     }
 
@@ -779,6 +813,8 @@
         deadline_date: ans.deadline_date || "",
         delay_days: ans.delay_days || "",
         payment_method: ans.payment_method || "",
+        executor_status: ans.executor_status || "",
+        payment_terms: ans.payment_terms || "",
         details: ans.details || doc.sampleDetails
       };
       previewTitle.textContent = doc.docTitle;
@@ -805,7 +841,13 @@
         if (ans.deal_date) reqLines.push(`<div><strong>Дата основной сделки:</strong> ${esc(ans.deal_date)}</div>`);
         if (ans.return_term) reqLines.push(`<div><strong>Срок возврата аванса:</strong> ${esc(ans.return_term)}</div>`);
       }
-      if (doc.needBank && ans.bank_details) reqLines.push(`<div><strong>Реквизиты возврата:</strong> ${esc(ans.bank_details)}</div>`);
+      if (doc.slug === "dogovor-uslug-sz") {
+        if (ans.contract_number) reqLines.push(`<div><strong>Номер договора:</strong> ${esc(ans.contract_number)}</div>`);
+        if (ans.deadline_date) reqLines.push(`<div><strong>Дата сдачи работ:</strong> ${esc(ans.deadline_date)}</div>`);
+        if (ans.receipt_term) reqLines.push(`<div><strong>Чек НПД:</strong> ${esc(ans.receipt_term)}</div>`);
+        if (ans.acceptance_days) reqLines.push(`<div><strong>Отказ по Акту:</strong> ${esc(ans.acceptance_days)}</div>`);
+      }
+      if (doc.needBank && ans.bank_details) reqLines.push(`<div><strong>Реквизиты / расчёты:</strong> ${esc(ans.bank_details)}</div>`);
       previewRequisites.innerHTML = reqLines.join("");
 
       const allInputs = [cityInput, dateInput, partyOneInput, partyOneDocInput, partyOneAddrInput, partyTwoInput, partyTwoDocInput, partyTwoAddrInput, amountInput, termInput, detailsInput];
@@ -899,6 +941,7 @@
       servicePurchaseDateInput, serviceOrderNumberInput, serviceStatusInput,
       delayOrderDateInput, delayOrderNumberInput, deadlineDateInput, delayDaysInput, delayDetailsInput,
       paymentMethodInput, dealDateInput, returnTermInput,
+      contractNumberInput, executorStatusInput, serviceDeadlineInput, paymentTermsInput, receiptTermInput, acceptanceDaysInput,
       egnrInput, areaInput, roomsInput, floorInput, payDayInput, residentsInput,
       conditionInput, keysCountInput, meterColdInput, meterHotInput, meterElecInput
     ].forEach(el => el.addEventListener("input", updatePreview));
