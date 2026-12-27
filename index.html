@@ -210,8 +210,44 @@
     summary { font-weight: 600; cursor: pointer; list-style: none; }
     details p { margin-top: 10px; color: var(--muted); font-size: 0.92rem; }
 
-    footer { border-top: 1px solid var(--card-border); background: rgba(4, 7, 15, 0.72); padding: 34px 0 46px; color: var(--muted); font-size: 0.84rem; }
-    .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; }
+    footer { border-top: 1px solid var(--card-border); background: rgba(4, 7, 15, 0.72); padding: 28px 0 38px; color: var(--muted); font-size: 0.84rem; }
+    .footer-grid { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links button { background: none; border: none; color: #cbd5e1; font: inherit; font-size: 0.84rem; cursor: pointer; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+    .footer-links button:hover { color: #fff; }
+
+    .legal-modal {
+      position: fixed; inset: 0; z-index: 80; display: none; align-items: center; justify-content: center;
+      padding: 20px; background: rgba(2, 6, 23, 0.76); backdrop-filter: blur(8px);
+    }
+    .legal-modal.open { display: flex; }
+    .legal-dialog {
+      width: 100%; max-width: 780px; max-height: 86vh; display: flex; flex-direction: column;
+      background: #0d1528; border: 1px solid rgba(148, 163, 184, 0.28); border-radius: 22px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65); overflow: hidden;
+    }
+    .legal-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 18px 22px; border-bottom: 1px solid var(--card-border); background: rgba(6, 10, 20, 0.65);
+    }
+    .legal-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .legal-tab {
+      padding: 7px 14px; border-radius: 10px; border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.04); color: var(--muted); font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    }
+    .legal-tab.active { background: rgba(59, 130, 246, 0.22); border-color: rgba(125, 211, 252, 0.5); color: #fff; }
+    .legal-close {
+      width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.05); color: #fff; font-size: 1.15rem; cursor: pointer; line-height: 1;
+    }
+    .legal-body {
+      padding: 22px; overflow-y: auto; color: #dbe7f5; font-size: 0.9rem; line-height: 1.65;
+    }
+    .legal-body h3 { font-size: 1.06rem; color: #fff; margin: 16px 0 6px; }
+    .legal-body h3:first-child { margin-top: 0; }
+    .legal-body p { margin-bottom: 10px; color: #cbd5e1; }
+    .legal-body ul { margin: 6px 0 12px 20px; color: #cbd5e1; }
+    .legal-body li { margin-bottom: 5px; }
 
     @media (max-width: 960px) { .hero-grid, .builder-grid { grid-template-columns: 1fr; } .grid, .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nav-links { display: none; } }
     @media (max-width: 640px) {
@@ -432,6 +468,19 @@
                 <div class="field"><label for="autoPaymentMethodInput">Способ расчётов</label><input id="autoPaymentMethodInput" type="text" value="наличными / переводом в момент подписания" placeholder="Наличные / перевод" /></div>
               </div>
 
+              <div class="extra-box" id="loanExtraFields" style="display:none;">
+                <div class="extra-box-title">Условия займа и возврата (необязательно)</div>
+                <div class="row-3">
+                  <div class="field"><label for="loanPaymentMethodInput">Способ передачи</label><input id="loanPaymentMethodInput" type="text" value="наличными в момент подписания" placeholder="Наличные / перевод" /></div>
+                  <div class="field"><label for="loanReturnDateInput">Дата возврата</label><input id="loanReturnDateInput" type="text" value="" placeholder="ДД.ММ.ГГГГ" /></div>
+                  <div class="field"><label for="loanReturnMethodInput">Способ возврата</label><input id="loanReturnMethodInput" type="text" value="наличными или переводом на счёт" placeholder="Наличные / перевод" /></div>
+                </div>
+                <div class="row-2">
+                  <div class="field"><label for="interestTermsInput">Проценты по займу</label><input id="interestTermsInput" type="text" value="займ беспроцентный (п. 1 ст. 809 ГК РФ)" placeholder="Беспроцентный / % годовых" /></div>
+                  <div class="field"><label for="penaltyRateInput">Неустойка / просрочка</label><input id="penaltyRateInput" type="text" value="по ст. 395 ГК РФ" placeholder="Например: 0,1% в день или ст. 395 ГК РФ" /></div>
+                </div>
+              </div>
+
               <div class="field" id="bankDetailsField" style="display:none;">
                 <label for="bankDetailsInput">Банковские реквизиты для возврата / расчётов (БИК, счёт, банк)</label>
                 <input id="bankDetailsInput" type="text" value="" placeholder="Например: БИК 044525225, р/с 40817810..." />
@@ -498,16 +547,62 @@
   <footer>
     <div class="container footer-grid">
       <div>
-        <strong style="color:#fff;">ДокМастер</strong> — онлайн-конструктор типовых документов.<br />
-        Сервис формирует проект документа на основе введённых пользователем данных и не является индивидуальной юридической консультацией.<br />
-        <span style="display:inline-block; margin-top:8px;">Налогоплательщик НПД • ИНН 600500789630</span>
+        <strong style="color:#fff;">ДокМастер</strong> • НПД, ИНН 600500789630.<br />
+        Сервис формирует типовые проекты документов по введённым данным и не является индивидуальной юридической консультацией.
       </div>
-      <div>Форматы выдачи: DOCX, PDF • Оплата банковской картой и СБП</div>
+      <div class="footer-links">
+        <button type="button" data-open-legal="offer">Публичная оферта</button>
+        <button type="button" data-open-legal="privacy">Политика обработки ПДн</button>
+      </div>
     </div>
   </footer>
 
+  <div class="legal-modal" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+    <div class="legal-dialog">
+      <div class="legal-head">
+        <div class="legal-tabs">
+          <button type="button" class="legal-tab active" id="tabOffer" data-legal-tab="offer">Публичная оферта</button>
+          <button type="button" class="legal-tab" id="tabPrivacy" data-legal-tab="privacy">Политика ПДн (152-ФЗ)</button>
+        </div>
+        <button type="button" class="legal-close" id="legalCloseBtn" aria-label="Закрыть">&times;</button>
+      </div>
+      <div class="legal-body" id="legalBody"></div>
+    </div>
+  </div>
+
   <script>
     const API_WEBHOOK_URL = "https://webhook.nodul.ru/24175/prod/1cea6213-7f55-407c-bdfd-522c4ab53f93";
+
+    const LEGAL_TEXTS = {
+      offer: `
+        <h3 id="legalModalTitle">Публичная оферта на предоставление доступа к конструктору документов</h3>
+        <p><strong>Исполнитель:</strong> плательщик налога на профессиональный доход (НПД), ИНН 600500789630 (далее — «Исполнитель»). Настоящий документ является официальным предложением (офертой) в соответствии со ст. 437 ГК РФ.</p>
+        <h3>1. Предмет оферты</h3>
+        <p>Исполнитель предоставляет Пользователю доступ к веб-сервису «ДокМастер» (<code>docs.neroai.ru</code>) для автоматической сборки типовых проектов документов в форматах DOCX и PDF на основании данных, введённых Пользователем.</p>
+        <p>Сервис не оказывает индивидуальных юридических услуг, не представляет интересы Пользователя в судах и госорганах и не гарантирует конкретный исход спора.</p>
+        <h3>2. Стоимость и порядок оплаты</h3>
+        <p>Стоимость формирования и выдачи комплекта документов составляет <strong>99 ₽</strong> за заказ (если иное не указано в карточке шаблона). Оплата осуществляется разово через платёжный шлюз; подписки не оформляются.</p>
+        <h3>3. Передача результата и возвраты</h3>
+        <p>Результат считается оказанным с момента предоставления ссылок на скачивание файлов DOCX и PDF в интерфейсе сервиса. Возврат средств возможен при технической невозможности формирования файлов по вине Исполнителя либо до начала их генерации.</p>
+        <h3>4. Ответственность сторон</h3>
+        <p>Пользователь самостоятельно проверяет полноту и достоверность введённых сведений перед подписанием и использованием документа. Исполнитель не несёт ответственности за ошибки, допущенные Пользователем при заполнении анкеты.</p>
+      `,
+      privacy: `
+        <h3 id="legalModalTitle">Политика обработки персональных данных (в соответствии с Федеральным законом № 152-ФЗ)</h3>
+        <p><strong>Оператор персональных данных:</strong> плательщик налога на профессиональный доход (НПД), ИНН 600500789630. Настоящая Политика определяет порядок обработки сведений, вводимых Пользователем на сайте <code>docs.neroai.ru</code>.</p>
+        <h3>1. Какие данные обрабатываются</h3>
+        <ul>
+          <li>Сведения, указываемые Пользователем в анкете документа (ФИО сторон, паспортные данные, адреса, ИНН, данные транспортных средств, банковские реквизиты, условия сделки или претензии).</li>
+          <li>Технические данные заказа (идентификатор заказа, выбранный шаблон, статус оплаты, IP-адрес и параметры браузера при обращении к серверу).</li>
+        </ul>
+        <h3>2. Цели и правовые основания обработки</h3>
+        <p>Данные используются исключительно для автоматической сборки выбранного документа (DOCX/PDF), обеспечения работы заказа, подтверждения оплаты и технической поддержки. Обработка осуществляется на основании согласия Пользователя и для исполнения договора (оферты).</p>
+        <h3>3. Передача и хранение</h3>
+        <p>Для формирования файлов данные передаются на серверный контур автоматизации (Nodul), а при оплате — платёжному провайдеру в объёме, необходимом для проведения платежа. Сроки хранения черновиков и готовых файлов ограничиваются целями их выдачи и устранения технических сбоев.</p>
+        <h3>4. Права субъекта персональных данных</h3>
+        <p>Пользователь вправе запросить уточнение, блокирование или удаление своих данных, а также отозвать согласие на обработку, направив обращение через каналы связи, указанные на ресурсе оператора.</p>
+      `
+    };
 
     const DOCUMENTS = [
       {
@@ -591,12 +686,12 @@
         slug: "dolgovaya-raspiska", category: "business", tag: "Финансы", title: "Долговая расписка между физическими лицами",
         docTitle: "ДОГОВОР ЗАЙМА И ДОЛГОВАЯ РАСПИСКА", price: 99,
         desc: "Фиксация передачи денег в долг с датой возврата.",
-        includes: ["Договор беспроцентного займа", "Долговая расписка", "Условия возврата"],
+        includes: ["Договор займа (ст. 807–808 ГК РФ)", "Долговая расписка", "Условия возврата и ст. 395 ГК РФ"],
         partyOneLabel: "ФИО Заёмщика", partyOneDocLabel: "Паспорт Заёмщика", partyOneAddrLabel: "Адрес Заёмщика",
         partyTwoLabel: "ФИО Займодавца", partyTwoDocLabel: "Паспорт Займодавца", partyTwoAddrLabel: "Адрес Займодавца",
-        needBank: false, detailsLabel: "Способ передачи денег и порядок возврата",
-        sampleDetails: "Наличными в момент подписания.",
-        introTemplate: (d) => `Заёмщик <span class="hl">${esc(d.p1)}</span> получил(а) от <span class="hl">${esc(d.p2)}</span> займ <span class="hl">${formatRub(d.amount)} ₽</span> (<span class="hl">${esc(d.details)}</span>) до <span class="hl">${esc(d.term)}</span>.`
+        needBank: true, detailsLabel: "Дополнительные условия займа или расписки",
+        sampleDetails: "Наличными в момент подписания; возврат в согласованный срок.",
+        introTemplate: (d) => `Заёмщик <span class="hl">${esc(d.p1)}</span> получил(а) в долг от Займодавца <span class="hl">${esc(d.p2)}</span> сумму <span class="hl">${formatRub(d.amount)} ₽</span> (${esc(d.payment_method || "наличными")}) до <span class="hl">${esc(d.term)}</span>. Условия: <span class="hl">${esc(d.interest_terms || "беспроцентный")}</span>.`
       }
     ];
 
@@ -630,6 +725,7 @@
     const depositExtraFields = document.getElementById("depositExtraFields");
     const serviceContractExtraFields = document.getElementById("serviceContractExtraFields");
     const autoExtraFields = document.getElementById("autoExtraFields");
+    const loanExtraFields = document.getElementById("loanExtraFields");
     const purchaseDateInput = document.getElementById("purchaseDateInput");
     const orderNumberInput = document.getElementById("orderNumberInput");
     const defectDescInput = document.getElementById("defectDescInput");
@@ -660,6 +756,11 @@
     const vehiclePtsInput = document.getElementById("vehiclePtsInput");
     const vehicleStsInput = document.getElementById("vehicleStsInput");
     const autoPaymentMethodInput = document.getElementById("autoPaymentMethodInput");
+    const loanPaymentMethodInput = document.getElementById("loanPaymentMethodInput");
+    const loanReturnDateInput = document.getElementById("loanReturnDateInput");
+    const loanReturnMethodInput = document.getElementById("loanReturnMethodInput");
+    const interestTermsInput = document.getElementById("interestTermsInput");
+    const penaltyRateInput = document.getElementById("penaltyRateInput");
     const egnrInput = document.getElementById("egnrInput");
     const areaInput = document.getElementById("areaInput");
     const roomsInput = document.getElementById("roomsInput");
@@ -690,6 +791,25 @@
     const statusBox = document.getElementById("statusBox");
     const previewOrderTag = document.getElementById("previewOrderTag");
     const progressFill = document.getElementById("progressFill");
+    const legalModal = document.getElementById("legalModal");
+    const legalBody = document.getElementById("legalBody");
+    const legalCloseBtn = document.getElementById("legalCloseBtn");
+    const tabOffer = document.getElementById("tabOffer");
+    const tabPrivacy = document.getElementById("tabPrivacy");
+
+    function openLegalModal(type = "offer") {
+      const tab = type === "privacy" ? "privacy" : "offer";
+      tabOffer.classList.toggle("active", tab === "offer");
+      tabPrivacy.classList.toggle("active", tab === "privacy");
+      legalBody.innerHTML = LEGAL_TEXTS[tab];
+      legalModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLegalModal() {
+      legalModal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
 
     function setTodayDate() {
       const now = new Date();
@@ -750,12 +870,14 @@
       depositExtraFields.style.display = doc.slug === "raspiska-zadatok" ? "block" : "none";
       serviceContractExtraFields.style.display = doc.slug === "dogovor-uslug-sz" ? "block" : "none";
       autoExtraFields.style.display = doc.slug === "dogovor-kupli-prodazhi-avto" ? "block" : "none";
+      loanExtraFields.style.display = doc.slug === "dolgovaya-raspiska" ? "block" : "none";
       detailsInput.value = doc.sampleDetails;
       if (doc.slug === "pretensia-tovar" || doc.slug === "vozvrat-usluga" || doc.slug === "pretensia-sroki") termInput.value = "10 календарных дней";
       if (doc.slug === "dogovor-arendy") termInput.value = "11 месяцев";
       if (doc.slug === "raspiska-zadatok") termInput.value = "1 месяц";
       if (doc.slug === "dogovor-uslug-sz") termInput.value = "14 календарных дней";
       if (doc.slug === "dogovor-kupli-prodazhi-avto") termInput.value = "в момент подписания";
+      if (doc.slug === "dolgovaya-raspiska") termInput.value = "6 месяцев";
 
       payBtn.textContent = `Скачать DOCX + PDF за ${doc.price} ₽`;
       previewOrderTag.textContent = "Готов к сборке";
@@ -846,6 +968,16 @@
           payment_method: autoPaymentMethodInput.value.trim() || "наличными / переводом в момент подписания"
         });
       }
+      if (doc.slug === "dolgovaya-raspiska") {
+        Object.assign(base, {
+          contract_amount: amountVal,
+          payment_method: loanPaymentMethodInput.value.trim() || "наличными в момент подписания",
+          return_date: loanReturnDateInput.value.trim(),
+          return_method: loanReturnMethodInput.value.trim() || "наличными или переводом на счёт",
+          interest_terms: interestTermsInput.value.trim() || "займ беспроцентный (п. 1 ст. 809 ГК РФ)",
+          penalty_rate: penaltyRateInput.value.trim() || "по ст. 395 ГК РФ"
+        });
+      }
       return base;
     }
 
@@ -865,6 +997,7 @@
         payment_terms: ans.payment_terms || "",
         vehicle_model: ans.vehicle_model || "",
         vehicle_vin: ans.vehicle_vin || "",
+        interest_terms: ans.interest_terms || "",
         details: ans.details || doc.sampleDetails
       };
       previewTitle.textContent = doc.docTitle;
@@ -901,6 +1034,11 @@
         if (ans.contract_number) reqLines.push(`<div><strong>Номер ДКП:</strong> ${esc(ans.contract_number)}</div>`);
         if (ans.vehicle_year || ans.vehicle_plate || ans.vehicle_mileage) reqLines.push(`<div><strong>ТС:</strong> ${esc(ans.vehicle_year)} г.в. • госномер ${esc(ans.vehicle_plate)} • пробег ${esc(ans.vehicle_mileage)}</div>`);
         if (ans.vehicle_pts || ans.vehicle_sts) reqLines.push(`<div><strong>Документы:</strong> ПТС/ЭПТС ${esc(ans.vehicle_pts)} • СТС ${esc(ans.vehicle_sts)}</div>`);
+      }
+      if (doc.slug === "dolgovaya-raspiska") {
+        if (ans.return_date) reqLines.push(`<div><strong>Дата возврата:</strong> ${esc(ans.return_date)}</div>`);
+        if (ans.return_method) reqLines.push(`<div><strong>Способ возврата:</strong> ${esc(ans.return_method)}</div>`);
+        if (ans.penalty_rate) reqLines.push(`<div><strong>Просрочка:</strong> ${esc(ans.penalty_rate)}</div>`);
       }
       if (doc.needBank && ans.bank_details) reqLines.push(`<div><strong>Реквизиты / расчёты:</strong> ${esc(ans.bank_details)}</div>`);
       previewRequisites.innerHTML = reqLines.join("");
@@ -983,6 +1121,15 @@
       } catch (_) {}
     }
 
+    document.querySelectorAll("[data-open-legal]").forEach(btn => {
+      btn.addEventListener("click", () => openLegalModal(btn.dataset.openLegal));
+    });
+    tabOffer.addEventListener("click", () => openLegalModal("offer"));
+    tabPrivacy.addEventListener("click", () => openLegalModal("privacy"));
+    legalCloseBtn.addEventListener("click", closeLegalModal);
+    legalModal.addEventListener("click", (e) => { if (e.target === legalModal) closeLegalModal(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && legalModal.classList.contains("open")) closeLegalModal(); });
+
     document.querySelectorAll(".tab").forEach(btn => btn.addEventListener("click", () => {
       document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
       btn.classList.add("active");
@@ -998,6 +1145,7 @@
       paymentMethodInput, dealDateInput, returnTermInput,
       contractNumberInput, executorStatusInput, serviceDeadlineInput, paymentTermsInput, receiptTermInput, acceptanceDaysInput,
       autoContractNumberInput, vehicleModelInput, vehicleYearInput, vehicleVinInput, vehiclePlateInput, vehicleMileageInput, vehicleBodyInput, vehiclePtsInput, vehicleStsInput, autoPaymentMethodInput,
+      loanPaymentMethodInput, loanReturnDateInput, loanReturnMethodInput, interestTermsInput, penaltyRateInput,
       egnrInput, areaInput, roomsInput, floorInput, payDayInput, residentsInput,
       conditionInput, keysCountInput, meterColdInput, meterHotInput, meterElecInput
     ].forEach(el => el.addEventListener("input", updatePreview));
