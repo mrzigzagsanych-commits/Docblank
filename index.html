@@ -412,6 +412,26 @@
                 </div>
               </div>
 
+              <div class="extra-box" id="autoExtraFields" style="display:none;">
+                <div class="extra-box-title">Данные автомобиля и документов для ДКП (необязательно)</div>
+                <div class="row-3">
+                  <div class="field"><label for="autoContractNumberInput">Номер ДКП</label><input id="autoContractNumberInput" type="text" value="" placeholder="Например: б/н" /></div>
+                  <div class="field"><label for="vehicleModelInput">Марка и модель</label><input id="vehicleModelInput" type="text" value="" placeholder="Например: Kia Rio" /></div>
+                  <div class="field"><label for="vehicleYearInput">Год выпуска</label><input id="vehicleYearInput" type="text" value="" placeholder="2019" /></div>
+                </div>
+                <div class="row-3">
+                  <div class="field"><label for="vehicleVinInput">VIN-номер</label><input id="vehicleVinInput" type="text" value="" placeholder="17 символов" /></div>
+                  <div class="field"><label for="vehiclePlateInput">Госномер</label><input id="vehiclePlateInput" type="text" value="" placeholder="А123ВС78" /></div>
+                  <div class="field"><label for="vehicleMileageInput">Пробег (км)</label><input id="vehicleMileageInput" type="text" value="" placeholder="85 000" /></div>
+                </div>
+                <div class="row-3">
+                  <div class="field"><label for="vehicleBodyInput">Кузов / цвет / двигатель</label><input id="vehicleBodyInput" type="text" value="" placeholder="Седан, белый" /></div>
+                  <div class="field"><label for="vehiclePtsInput">ПТС / ЭПТС</label><input id="vehiclePtsInput" type="text" value="" placeholder="Серия, номер" /></div>
+                  <div class="field"><label for="vehicleStsInput">СТС</label><input id="vehicleStsInput" type="text" value="" placeholder="Серия, номер" /></div>
+                </div>
+                <div class="field"><label for="autoPaymentMethodInput">Способ расчётов</label><input id="autoPaymentMethodInput" type="text" value="наличными / переводом в момент подписания" placeholder="Наличные / перевод" /></div>
+              </div>
+
               <div class="field" id="bankDetailsField" style="display:none;">
                 <label for="bankDetailsInput">Банковские реквизиты для возврата / расчётов (БИК, счёт, банк)</label>
                 <input id="bankDetailsInput" type="text" value="" placeholder="Например: БИК 044525225, р/с 40817810..." />
@@ -560,12 +580,12 @@
         slug: "dogovor-kupli-prodazhi-avto", category: "business", tag: "Авто", title: "Договор купли-продажи автомобиля (ДКП)",
         docTitle: "ДОГОВОР КУПЛИ-ПРОДАЖИ ТРАНСПОРТНОГО СРЕДСТВА", price: 99,
         desc: "Актуальный бланк для ГИБДД с актом приёма-передачи.",
-        includes: ["Договор купли-продажи ТС", "Акт приёма-передачи авто", "Расписка в получении оплаты"],
+        includes: ["Договор купли-продажи ТС", "Акт приёма-передачи авто", "Регистрация в ГИБДД 10 дней"],
         partyOneLabel: "ФИО Продавца", partyOneDocLabel: "Паспорт Продавца", partyOneAddrLabel: "Адрес Продавца",
         partyTwoLabel: "ФИО Покупателя", partyTwoDocLabel: "Паспорт Покупателя", partyTwoAddrLabel: "Адрес Покупателя",
-        needBank: false, detailsLabel: "Марка, модель, год выпуска, VIN и госномер",
-        sampleDetails: "Kia Rio, 2019 г.в.",
-        introTemplate: (d) => `Продавец <span class="hl">${esc(d.p1)}</span> передаёт Покупателю <span class="hl">${esc(d.p2)}</span> ТС <span class="hl">${esc(d.details)}</span> за <span class="hl">${formatRub(d.amount)} ₽</span>, срок <span class="hl">${esc(d.term)}</span>.`
+        needBank: false, detailsLabel: "Дополнительные условия сделки или замечания по авто",
+        sampleDetails: "Передача в день подписания, комплект зимней резины в комплекте.",
+        introTemplate: (d) => `Продавец <span class="hl">${esc(d.p1)}</span> передаёт Покупателю <span class="hl">${esc(d.p2)}</span> ТС <span class="hl">${esc(d.vehicle_model || d.details)}</span>${d.vehicle_vin ? ` (VIN: <span class="hl">${esc(d.vehicle_vin)}</span>)` : ""} за <span class="hl">${formatRub(d.amount)} ₽</span>, расчёт: <span class="hl">${esc(d.payment_method || "в момент подписания")}</span>.`
       },
       {
         slug: "dolgovaya-raspiska", category: "business", tag: "Финансы", title: "Долговая расписка между физическими лицами",
@@ -609,6 +629,7 @@
     const delayExtraFields = document.getElementById("delayExtraFields");
     const depositExtraFields = document.getElementById("depositExtraFields");
     const serviceContractExtraFields = document.getElementById("serviceContractExtraFields");
+    const autoExtraFields = document.getElementById("autoExtraFields");
     const purchaseDateInput = document.getElementById("purchaseDateInput");
     const orderNumberInput = document.getElementById("orderNumberInput");
     const defectDescInput = document.getElementById("defectDescInput");
@@ -629,6 +650,16 @@
     const paymentTermsInput = document.getElementById("paymentTermsInput");
     const receiptTermInput = document.getElementById("receiptTermInput");
     const acceptanceDaysInput = document.getElementById("acceptanceDaysInput");
+    const autoContractNumberInput = document.getElementById("autoContractNumberInput");
+    const vehicleModelInput = document.getElementById("vehicleModelInput");
+    const vehicleYearInput = document.getElementById("vehicleYearInput");
+    const vehicleVinInput = document.getElementById("vehicleVinInput");
+    const vehiclePlateInput = document.getElementById("vehiclePlateInput");
+    const vehicleMileageInput = document.getElementById("vehicleMileageInput");
+    const vehicleBodyInput = document.getElementById("vehicleBodyInput");
+    const vehiclePtsInput = document.getElementById("vehiclePtsInput");
+    const vehicleStsInput = document.getElementById("vehicleStsInput");
+    const autoPaymentMethodInput = document.getElementById("autoPaymentMethodInput");
     const egnrInput = document.getElementById("egnrInput");
     const areaInput = document.getElementById("areaInput");
     const roomsInput = document.getElementById("roomsInput");
@@ -718,11 +749,13 @@
       delayExtraFields.style.display = doc.slug === "pretensia-sroki" ? "block" : "none";
       depositExtraFields.style.display = doc.slug === "raspiska-zadatok" ? "block" : "none";
       serviceContractExtraFields.style.display = doc.slug === "dogovor-uslug-sz" ? "block" : "none";
+      autoExtraFields.style.display = doc.slug === "dogovor-kupli-prodazhi-avto" ? "block" : "none";
       detailsInput.value = doc.sampleDetails;
       if (doc.slug === "pretensia-tovar" || doc.slug === "vozvrat-usluga" || doc.slug === "pretensia-sroki") termInput.value = "10 календарных дней";
       if (doc.slug === "dogovor-arendy") termInput.value = "11 месяцев";
       if (doc.slug === "raspiska-zadatok") termInput.value = "1 месяц";
       if (doc.slug === "dogovor-uslug-sz") termInput.value = "14 календарных дней";
+      if (doc.slug === "dogovor-kupli-prodazhi-avto") termInput.value = "в момент подписания";
 
       payBtn.textContent = `Скачать DOCX + PDF за ${doc.price} ₽`;
       previewOrderTag.textContent = "Готов к сборке";
@@ -798,6 +831,21 @@
           acceptance_days: acceptanceDaysInput.value.trim() || "5 рабочих дней"
         });
       }
+      if (doc.slug === "dogovor-kupli-prodazhi-avto") {
+        Object.assign(base, {
+          contract_amount: amountVal,
+          contract_number: autoContractNumberInput.value.trim() || "б/н",
+          vehicle_model: vehicleModelInput.value.trim(),
+          vehicle_year: vehicleYearInput.value.trim(),
+          vehicle_vin: vehicleVinInput.value.trim(),
+          vehicle_plate: vehiclePlateInput.value.trim(),
+          vehicle_mileage: vehicleMileageInput.value.trim(),
+          vehicle_body: vehicleBodyInput.value.trim(),
+          vehicle_pts: vehiclePtsInput.value.trim(),
+          vehicle_sts: vehicleStsInput.value.trim(),
+          payment_method: autoPaymentMethodInput.value.trim() || "наличными / переводом в момент подписания"
+        });
+      }
       return base;
     }
 
@@ -815,6 +863,8 @@
         payment_method: ans.payment_method || "",
         executor_status: ans.executor_status || "",
         payment_terms: ans.payment_terms || "",
+        vehicle_model: ans.vehicle_model || "",
+        vehicle_vin: ans.vehicle_vin || "",
         details: ans.details || doc.sampleDetails
       };
       previewTitle.textContent = doc.docTitle;
@@ -846,6 +896,11 @@
         if (ans.deadline_date) reqLines.push(`<div><strong>Дата сдачи работ:</strong> ${esc(ans.deadline_date)}</div>`);
         if (ans.receipt_term) reqLines.push(`<div><strong>Чек НПД:</strong> ${esc(ans.receipt_term)}</div>`);
         if (ans.acceptance_days) reqLines.push(`<div><strong>Отказ по Акту:</strong> ${esc(ans.acceptance_days)}</div>`);
+      }
+      if (doc.slug === "dogovor-kupli-prodazhi-avto") {
+        if (ans.contract_number) reqLines.push(`<div><strong>Номер ДКП:</strong> ${esc(ans.contract_number)}</div>`);
+        if (ans.vehicle_year || ans.vehicle_plate || ans.vehicle_mileage) reqLines.push(`<div><strong>ТС:</strong> ${esc(ans.vehicle_year)} г.в. • госномер ${esc(ans.vehicle_plate)} • пробег ${esc(ans.vehicle_mileage)}</div>`);
+        if (ans.vehicle_pts || ans.vehicle_sts) reqLines.push(`<div><strong>Документы:</strong> ПТС/ЭПТС ${esc(ans.vehicle_pts)} • СТС ${esc(ans.vehicle_sts)}</div>`);
       }
       if (doc.needBank && ans.bank_details) reqLines.push(`<div><strong>Реквизиты / расчёты:</strong> ${esc(ans.bank_details)}</div>`);
       previewRequisites.innerHTML = reqLines.join("");
@@ -942,6 +997,7 @@
       delayOrderDateInput, delayOrderNumberInput, deadlineDateInput, delayDaysInput, delayDetailsInput,
       paymentMethodInput, dealDateInput, returnTermInput,
       contractNumberInput, executorStatusInput, serviceDeadlineInput, paymentTermsInput, receiptTermInput, acceptanceDaysInput,
+      autoContractNumberInput, vehicleModelInput, vehicleYearInput, vehicleVinInput, vehiclePlateInput, vehicleMileageInput, vehicleBodyInput, vehiclePtsInput, vehicleStsInput, autoPaymentMethodInput,
       egnrInput, areaInput, roomsInput, floorInput, payDayInput, residentsInput,
       conditionInput, keysCountInput, meterColdInput, meterHotInput, meterElecInput
     ].forEach(el => el.addEventListener("input", updatePreview));
