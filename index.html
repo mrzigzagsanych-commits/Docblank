@@ -8,6 +8,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+      m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+      m[i].l=1*new Date();
+      for (var j = 0; j < document.scripts.length; j++) {
+        if (document.scripts[j].src === r) { return; }
+      }
+      k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=116323200', 'ym');
+
+    ym(116323200, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", accurateTrackBounce:true, trackLinks:true});
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/116323200" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+
   <style>
     :root {
       --bg: #060a14;
@@ -572,6 +589,15 @@
 
   <script>
     const API_WEBHOOK_URL = "https://webhook.nodul.ru/24175/prod/1cea6213-7f55-407c-bdfd-522c4ab53f93";
+    const YM_COUNTER_ID = 116323200;
+
+    function reachGoal(goalName, params) {
+      try {
+        if (typeof window.ym === "function") {
+          window.ym(YM_COUNTER_ID, "reachGoal", goalName, params || {});
+        }
+      } catch (_) {}
+    }
 
     const LEGAL_TEXTS = {
       offer: `
@@ -698,6 +724,7 @@
     let currentSlug = DOCUMENTS[0].slug;
     let preparedOrderId = null;
     let statusPollTimer = null;
+    let paidGoalSent = false;
 
     const downloadBanner = document.getElementById("downloadBanner");
     const downloadBannerTitle = document.getElementById("downloadBannerTitle");
@@ -1050,6 +1077,10 @@
     function showStatus(html) { statusBox.innerHTML = html; statusBox.classList.add("show"); }
 
     function renderDownloadLinks(orderId, docxUrl, pdfUrl, filesReady = true, shouldScroll = true) {
+      if (!paidGoalSent) {
+        paidGoalSent = true;
+        reachGoal("payment_success", { order_id: orderId });
+      }
       const ready = Boolean(filesReady) && isValidHttpUrl(docxUrl) && isValidHttpUrl(pdfUrl);
       downloadBanner.style.display = "block";
       if (!ready) {
@@ -1062,8 +1093,8 @@
       downloadBannerTitle.textContent = `Оплата подтверждена • Заказ ${orderId}`;
       downloadBannerSub.textContent = "Комплект готов: скачайте DOCX и PDF.";
       downloadBannerActions.innerHTML = `
-        <a href="${esc(docxUrl)}" target="_blank" rel="noopener" class="btn btn-primary" style="min-width:210px;">Скачать Word (.DOCX)</a>
-        <a href="${esc(pdfUrl)}" target="_blank" rel="noopener" class="btn btn-gold" style="min-width:210px;">Скачать PDF (.PDF)</a>
+        <a href="${esc(docxUrl)}" target="_blank" rel="noopener" class="btn btn-primary" style="min-width:210px;" onclick="reachGoal('doc_download',{format:'docx',order_id:'${esc(orderId)}'})">Скачать Word (.DOCX)</a>
+        <a href="${esc(pdfUrl)}" target="_blank" rel="noopener" class="btn btn-gold" style="min-width:210px;" onclick="reachGoal('doc_download',{format:'pdf',order_id:'${esc(orderId)}'})">Скачать PDF (.PDF)</a>
       `;
       if (shouldScroll) downloadBanner.scrollIntoView({ behavior: "smooth", block: "start" });
       return true;
@@ -1080,6 +1111,7 @@
         localStorage.setItem("last_doc_order_id", preparedOrderId);
         previewOrderTag.textContent = `Заказ #${preparedOrderId.slice(0, 12)}`;
         showStatus(`Черновик сохранён (заказ <strong>${esc(preparedOrderId)}</strong>).`);
+        reachGoal("doc_prepared", { doc_slug: doc.slug });
         return true;
       } catch (err) {
         showStatus(`Ошибка: <code>${esc(err.message)}</code>`);
@@ -1095,6 +1127,7 @@
       const doc = DOCUMENTS.find(d => d.slug === currentSlug) || DOCUMENTS[0];
       const returnUrl = `${window.location.origin}${window.location.pathname}?order_id=${encodeURIComponent(preparedOrderId)}`;
       payBtn.disabled = true;
+      reachGoal("payment_start", { doc_slug: doc.slug, order_id: preparedOrderId });
       try {
         const data = await callNodul({ action: "create_payment", order_id: preparedOrderId, doc_slug: doc.slug, return_url: returnUrl, answers: collectAnswers() });
         if (data.already_paid || data.status === "paid") { renderDownloadLinks(preparedOrderId, data.docx_url, data.pdf_url, data.files_ready !== false, true); return; }
